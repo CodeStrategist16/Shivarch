@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shivarch — Perfect Brands. Perfect Creators.</title>
+
+    <meta name="description"
+        content="Shivarch connects the right brands with the right creators and manages the collaboration from matching to deal closure.">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: "#0B1020",
+                        inkSoft: "#151B2E",
+                        violet: "#6C5CE7",
+                        violetDark: "#5748D4",
+                        violetSoft: "#F1EEFF",
+                        page: "#FAFAF8",
+                        slate: "#596174",
+                        border: "#E7E7EC",
+                        success: "#16A37A"
+                    },
+
+                    fontFamily: {
+                        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+                        display: ["DM Sans", "Inter", "sans-serif"]
+                    },
+
+                    boxShadow: {
+                        premium: "0 20px 60px rgba(11,16,32,0.08)",
+                        soft: "0 10px 35px rgba(11,16,32,0.06)"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #6C5CE7 0%, #8B7CF6 50%, #4E8CFF 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-glow {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(108, 92, 231, .16), transparent 42%),
+                radial-gradient(circle at 90% 30%, rgba(78, 140, 255, .08), transparent 30%);
+        }
+
+        .grid-pattern {
+            background-image:
+                linear-gradient(rgba(11, 16, 32, .035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(11, 16, 32, .035) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .username-blur {
+            filter: blur(4px);
+            user-select: none;
+        }
+
+        .modal-enter {
+            animation: modalEnter .25s ease-out;
+        }
+
+        @keyframes modalEnter {
+            from {
+                opacity: 0;
+                transform: translateY(15px) scale(.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .floating-card {
+            animation: floating 5s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        ::selection {
+            background: #6C5CE7;
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="bg-page text-ink antialiased overflow-x-hidden">
+
+    <!-- =========================================================
+         ANNOUNCEMENT BAR
+    ========================================================== -->
+
+    <div class="bg-ink text-white text-center text-xs py-2.5 px-5 tracking-wide">
+        <span class="text-white/70">The creator-brand infrastructure built for</span>
+        <span class="font-semibold ml-1">better matches, better campaigns.</span>
+    </div>
+
+
+    <!-- =========================================================
+         NAVBAR
+    ========================================================== -->
+
+    <nav class="sticky top-0 z-40 bg-page/90 backdrop-blur-xl border-b border-border">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between">
+
+            <!-- Logo -->
+
+            <a href="#" class="flex items-center gap-2 group">
+                <div
+                    class="w-9 h-9 rounded-xl bg-ink text-white flex items-center justify-center font-bold text-sm group-hover:bg-violet transition">
+                    S
+                </div>
+
+                <div>
+                    <span class="font-bold tracking-tight text-lg">
+                        SHIVARCH
+                    </span>
+
+                    <span class="text-violet font-bold">.</span>
+                </div>
+            </a>
+
+
+            <!-- Desktop Navigation -->
+
+            <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate">
+
+                <a href="#how-it-works" class="hover:text-violet transition">
+                    How It Works
+                </a>
+
+                <a href="#brands" class="hover:text-violet transition">
+                    For Brands
+                </a>
+
+                <a href="#creators" class="hover:text-violet transition">
+                    For Creators
+                </a>
+
+                <a href="#network" class="hover:text-violet transition">
+                    Creator Network
+                </a>
+
+                <a href="#why" class="hover:text-violet transition">
+                    Why Shivarch
+                </a>
+
+                <a href="#testimonials" class="hover:text-violet transition">
+                    Testimonials
+                </a>
+
+                <a href="#faq" class="hover:text-violet transition">
+                    FAQ
+                </a>
+
+            </div>
+
+
+            <!-- Desktop CTA -->
+
+            <div class="hidden md:flex items-center gap-3">
+
+                <button
+                    class="openBrandModalBtn border border-ink/15 hover:border-violet hover:text-violet px-5 py-2.5 rounded-full text-xs font-semibold transition">
+                    Join as Brand
+                </button>
+
+                <button
+                    class="openCreatorModalBtn bg-violet hover:bg-violetDark text-white px-5 py-2.5 rounded-full text-xs font-semibold transition shadow-soft">
+                    Join as Creator
+                </button>
+
+            </div>
+
+
+            <!-- Mobile -->
+
+            <button id="mobileMenuBtn" class="lg:hidden p-2">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+
+        </div>
+    </nav>
+
+
+    <!-- =========================================================
+         MOBILE MENU
+    ========================================================== -->
+
+    <div id="mobileMenu"
+        class="hidden fixed top-[72px] left-0 right-0 z-50 bg-white border-b border-border shadow-premium">
+
+        <div class="p-6 flex flex-col gap-5 text-sm font-medium">
+
+            <a href="#how-it-works" class="mobile-link">
+                How It Works
+            </a>
+
+            <a href="#brands" class="mobile-link">
+                For Brands
+            </a>
+
+            <a href="#creators" class="mobile-link">
+                For Creators
+            </a>
+
+            <a href="#network" class="mobile-link">
+                Creator Network
+            </a>
+
+            <a href="#why" class="mobile-link">
+                Why Shivarch
+            </a>
+
+            <a href="#testimonials" class="mobile-link">
+                Testimonials
+            </a>
+
+            <a href="#faq" class="mobile-link">
+                FAQ
+            </a>
+
+            <div class="border-t border-border pt-5 flex flex-col gap-3">
+
+                <button class="openBrandModalBtn border border-ink/15 py-3 rounded-xl font-semibold text-xs">
+                    Join as Brand
+                </button>
+
+                <button class="openCreatorModalBtn bg-violet text-white py-3 rounded-xl font-semibold text-xs">
+                    Join as Creator
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         HERO
+    ========================================================== -->
+
+    <section class="relative hero-glow grid-pattern overflow-hidden">
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 pt-20 pb-24 lg:pt-28 lg:pb-32">
+
+            <div class="max-w-5xl mx-auto text-center">
+
+                <!-- Badge -->
+
+                <div data-aos="fade-down"
+                    class="inline-flex items-center gap-2 bg-violetSoft border border-violet/10 text-violet px-4 py-2 rounded-full text-xs font-semibold">
+
+                    <span class="w-2 h-2 bg-violet rounded-full animate-pulse"></span>
+
+                    Creator × Brand Collaboration Platform
+
+                </div>
+
+
+                <!-- Headline -->
+
+                <h1 data-aos="fade-up" data-aos-delay="100"
+                    class="mt-7 text-5xl sm:text-6xl lg:text-8xl font-bold tracking-[-0.045em] leading-[1.02]">
+
+                    Perfect Brand.
+                    <br>
+
+                    <span class="gradient-text">
+                        Perfect Creator.
+                    </span>
+
+                </h1>
+
+
+                <!-- Subheading -->
+
+                <p data-aos="fade-up" data-aos-delay="200"
+                    class="max-w-2xl mx-auto mt-7 text-base sm:text-lg lg:text-xl text-slate leading-relaxed">
+
+                    Shivarch finds the right creators for brands,
+                    the right opportunities for creators,
+                    and manages the collaboration from
+                    <strong class="text-ink">matching to deal closure.</strong>
+
+                </p>
+
+
+                <!-- CTA -->
+
+                <div data-aos="fade-up" data-aos-delay="300"
+                    class="flex flex-col sm:flex-row justify-center gap-3 mt-9">
+
+                    <button
+                        class="openBrandModalBtn group bg-ink hover:bg-violet text-white px-7 py-4 rounded-full text-sm font-semibold flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 shadow-soft">
+
+                        Find Creators for My Brand
+
+                        <i data-lucide="arrow-up-right"
+                            class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
+
+                    </button>
+
+                    <button
+                        class="openCreatorModalBtn bg-white hover:bg-violetSoft border border-border text-ink px-7 py-4 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5">
+
+                        Join the Creator Network
+
+                    </button>
+
+                </div>
+
+
+                <!-- Trust Points -->
+
+                <div data-aos="fade-up" data-aos-delay="400"
+                    class="mt-12 flex flex-wrap justify-center gap-x-7 gap-y-3 text-xs font-medium text-slate">
+
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="badge-check" class="w-4 h-4 text-violet"></i>
+                        Vetted Creators
+                    </span>
+
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-violet"></i>
+                        Precision Matching
+                    </span>
+
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="handshake" class="w-4 h-4 text-violet"></i>
+                        Managed Deal Closure
+                    </span>
+
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4 text-violet"></i>
+                        Creator Dashboard
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Hero Visual -->
+
+            <div data-aos="fade-up" data-aos-delay="500" class="max-w-5xl mx-auto mt-20">
+
+                <div
+                    class="relative bg-ink rounded-[28px] p-3 sm:p-5 shadow-premium overflow-hidden">
+
+                    <div class="absolute inset-0 bg-gradient-to-br from-violet/20 via-transparent to-blue-500/10">
+                    </div>
+
+                    <div class="relative bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-5 sm:p-7">
+
+                        <div class="flex items-center justify-between mb-7">
+
+                            <div>
+                                <p class="text-white/40 text-[10px] uppercase tracking-widest">
+                                    Shivarch Match Engine
+                                </p>
+
+                                <h3 class="text-white font-semibold mt-1">
+                                    Collaboration Pipeline
+                                </h3>
+                            </div>
+
+                            <div
+                                class="px-3 py-1.5 rounded-full bg-emerald-400/10 text-emerald-300 text-[10px] font-semibold">
+                                LIVE MATCHING
+                            </div>
+
+                        </div>
+
+
+                        <div class="grid md:grid-cols-3 gap-4">
+
+                            <!-- Brand -->
+
+                            <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+
+                                <div class="flex items-center gap-3">
+
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-violet/20 text-violet-300 flex items-center justify-center">
+                                        <i data-lucide="building-2" class="w-5 h-5"></i>
+                                    </div>
+
+                                    <div>
+                                        <p class="text-white/40 text-[10px] uppercase">Brand</p>
+                                        <p class="text-white text-sm font-semibold">
+                                            Campaign Brief
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <div class="mt-5 space-y-2">
+
+                                    <div class="h-2 rounded-full bg-white/10 w-full"></div>
+                                    <div class="h-2 rounded-full bg-white/10 w-4/5"></div>
+                                    <div class="h-2 rounded-full bg-white/10 w-3/5"></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Match -->
+
+                            <div
+                                class="bg-violet/10 border border-violet/20 rounded-2xl p-5 floating-card">
+
+                                <div class="flex items-center gap-3">
+
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-violet text-white flex items-center justify-center">
+                                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                    </div>
+
+                                    <div>
+                                        <p class="text-violet-200 text-[10px] uppercase">
+                                            Shivarch
+                                        </p>
+
+                                        <p class="text-white text-sm font-semibold">
+                                            Smart Match
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <div class="mt-5">
+
+                                    <div class="flex justify-between text-[10px] text-white/60 mb-2">
+                                        <span>Match Quality</span>
+                                        <span class="text-white font-semibold">94%</span>
+                                    </div>
+
+                                    <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+
+                                        <div class="h-full bg-violet rounded-full" style="width:94%"></div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Creator -->
+
+                            <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+
+                                <div class="flex items-center gap-3">
+
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center">
+                                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                                    </div>
+
+                                    <div>
+                                        <p class="text-white/40 text-[10px] uppercase">
+                                            Creator
+                                        </p>
+
+                                        <p class="text-white text-sm font-semibold">
+                                            Verified Talent
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <div class="mt-5 flex gap-2">
+
+                                    <span class="px-2 py-1 bg-white/10 text-white/60 rounded-md text-[9px]">
+                                        NICHE
+                                    </span>
+
+                                    <span class="px-2 py-1 bg-white/10 text-white/60 rounded-md text-[9px]">
+                                        REACH
+                                    </span>
+
+                                    <span class="px-2 py-1 bg-white/10 text-white/60 rounded-md text-[9px]">
+                                        ENGAGEMENT
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================================================
+         SIMPLE VALUE STATEMENT & STATS
+    ========================================================== -->
+
+    <section class="border-y border-border bg-white">
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-7">
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+
+                <div>
+                    <p class="text-2xl font-bold text-ink">10K+</p>
+                    <p class="text-xs text-slate mt-1">Creator Reach</p>
+                </div>
+
+                <div>
+                    <p class="text-2xl font-bold text-ink">5+</p>
+                    <p class="text-xs text-slate mt-1">Core Niches</p>
+                </div>
+
+                <div>
+                    <p class="text-2xl font-bold text-ink">1:1</p>
+                    <p class="text-xs text-slate mt-1">Brand Counsellor</p>
+                </div>
+
+                <div>
+                    <p class="text-2xl font-bold text-ink">End-to-End</p>
+                    <p class="text-xs text-slate mt-1">Campaign Management</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         HOW IT WORKS
+    ========================================================== -->
+
+    <section id="how-it-works" class="py-24 lg:py-28">
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
+
+            <div data-aos="fade-up" class="max-w-2xl">
+
+                <span class="text-xs uppercase tracking-[.2em] text-violet font-bold">
+                    How Shivarch Works
+                </span>
+
+                <h2 class="mt-3 text-4xl sm:text-5xl font-bold tracking-tight">
+                    We don't just connect.
+                    <span class="gradient-text">We manage.</span>
+                </h2>
+
+                <p class="mt-5 text-slate leading-relaxed">
+                    Brands and creators follow different journeys, but Shivarch
+                    sits in the middle to make the collaboration simple.
+                </p>
+
+            </div>
+
+
+            <div class="grid lg:grid-cols-2 gap-7 mt-14">
+
+                <!-- BRAND JOURNEY -->
+
+                <div id="brands" data-aos="fade-right"
+                    class="bg-ink text-white rounded-[28px] p-7 sm:p-10">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+                            <p class="text-violet-300 text-xs uppercase tracking-widest font-semibold">
+                                For Brands
+                            </p>
+
+                            <h3 class="text-2xl font-bold mt-2">
+                                From Brief to Campaign
+                            </h3>
+                        </div>
+
+                        <div
+                            class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center">
+                            <i data-lucide="building-2"></i>
+                        </div>
+
+                    </div>
+
+
+                    <div class="mt-10 space-y-7">
+
+                        <div class="flex gap-4">
+
+                            <div
+                                class="w-8 h-8 rounded-full bg-violet flex items-center justify-center text-xs font-bold shrink-0">
+                                01
+                            </div>
+
+                            <div>
+                                <h4 class="font-semibold">Tell us what you need</h4>
+
+                                <p class="text-sm text-white/55 mt-1 leading-relaxed">
+                                    Share your product, niche, audience, campaign
+                                    objective, budget and deliverables.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex gap-4">
+
+                            <div
+                                class="w-8 h-8 rounded-full bg-violet flex items-center justify-center text-xs font-bold shrink-0">
+                                02
+                            </div>
+
+                            <div>
+                                <h4 class="font-semibold">Get your personal counsellor</h4>
+
+                                <p class="text-sm text-white/55 mt-1 leading-relaxed">
+                                    A dedicated Shivarch counsellor understands your
+                                    campaign and helps define the right creator profile.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex gap-4">
+
+                            <div
+                                class="w-8 h-8 rounded-full bg-violet flex items-center justify-center text-xs font-bold shrink-0">
+                                03
+                            </div>
+
+                            <div>
+                                <h4 class="font-semibold">Receive matched creators</h4>
+
+                                <p class="text-sm text-white/55 mt-1 leading-relaxed">
+                                    We shortlist creators based on niche, audience,
+                                    content quality, reach and campaign fit.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex gap-4">
+
+                            <div
+                                class="w-8 h-8 rounded-full bg-violet flex items-center justify-center text-xs font-bold shrink-0">
+                                04
+                            </div>
+
+                            <div>
+                                <h4 class="font-semibold">We close the deal</h4>
+
+                                <p class="text-sm text-white/55 mt-1 leading-relaxed">
+                                    Negotiation, deliverables, timelines and
+                                    coordination are handled by Shivarch.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="openBrandModalBtn w-full mt-10 bg-white text-ink hover:bg-violet hover:text-white py-4 rounded-xl font-semibold text-sm transition">
+                        Start a Brand Campaign
+                    </button>
+
+                </div>
+
+
+                <!-- CREATOR JOURNEY -->
+
+                <div id="creators" data-aos="fade-left"
+                    class="bg-violetSoft rounded-[28px] p-7 sm:p-10 border border-violet/10">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+                            <p class="text-violet text-xs uppercase tracking-widest font-semibold">
+                                For Creators
+                            </p>
+
+                            <h3 class="text-2xl font-bold mt-2">
+                                From Profile to Partnership
+                            </h3>
+                        </div>
+
+                        <div
+                            class="w-12 h-12 bg-violet text-white rounded-2xl flex items-center justify-center">
+                            <i data-lucide="video"></i>
+                        </div>
+
+                    </div>
+
+
+                    <div class="mt-10 space-y-7">
+
+                        <div class="flex gap-4">
+
+                            <div
+                                class="w-8 h-8 rounded-full bg-violet text-white flex items-center justify-center text-xs font-bold shrink-0">
+                                01
+                            </div>
+
+                            <div>
+                                <h4 class="font-semibold">Create your account</h4>
+
+                                <p class="text-sm text-slate mt-1 leading-relaxed">
+                                    Build your creator profile with your social handles,
+                                    niche, audience and content information.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex gap-4">
+
+                            <div
+                                class="w-8 h-8 rounded-full bg-violet text-white flex items-center justify-center text-xs font-bold shrink-0">
+                                02
+                            </div>
+
+                            <div>
+                                <h4 class="font-semibold">Build your creator dashboard</h4>
+
+                                <p class="text-sm text-slate mt-1 leading-relaxed">
+                                    Manage your profile, opportunities, active campaigns
+                                    and collaboration history in one place.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex gap-4">
+
+                            <div
+                                class="w-8 h-8 rounded-full bg-violet text-white flex items-center justify-center text-xs font-bold shrink-0">
+                                03
+                            </div>
+
+                            <div>
+                                <h4 class="font-semibold">Get matched with brands</h4>
+
+                                <p class="text-sm text-slate mt-1 leading-relaxed">
+                                    Shivarch identifies campaigns that fit your niche,
+                                    audience and content style.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex gap-4">
+
+                            <div
+                                class="w-8 h-8 rounded-full bg-violet text-white flex items-center justify-center text-xs font-bold shrink-0">
+                                04
+                            </div>
+
+                            <div>
+                                <h4 class="font-semibold">Focus on creating</h4>
+
+                                <p class="text-sm text-slate mt-1 leading-relaxed">
+                                    We help coordinate the commercial side so you can
+                                    focus on producing great content.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="openCreatorModalBtn w-full mt-10 bg-violet hover:bg-violetDark text-white py-4 rounded-xl font-semibold text-sm transition">
+                        Create Creator Account
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         WHY SHIVARCH
+    ========================================================== -->
+
+    <section id="why" class="py-24 bg-white border-y border-border">
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
+
+            <div class="text-center max-w-2xl mx-auto" data-aos="fade-up">
+
+                <span class="text-xs uppercase tracking-[.2em] text-violet font-bold">
+                    Why Shivarch
+                </span>
+
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mt-3">
+                    Influencer marketing,
+                    <span class="gradient-text">without the chaos.</span>
+                </h2>
+
+                <p class="text-slate mt-5 leading-relaxed">
+                    Finding creators is easy.
+                    Finding the <strong class="text-ink">right</strong> creators
+                    and actually getting the collaboration done is the hard part.
+                </p>
+
+            </div>
+
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
+
+                <!-- Feature -->
+
+                <div data-aos="fade-up"
+                    class="p-7 rounded-3xl bg-page border border-border hover:border-violet/30 hover:shadow-soft transition">
+
+                    <div class="w-11 h-11 bg-violetSoft text-violet rounded-xl flex items-center justify-center">
+                        <i data-lucide="target"></i>
+                    </div>
+
+                    <h3 class="font-bold text-lg mt-5">
+                        Better Matching
+                    </h3>
+
+                    <p class="text-sm text-slate mt-2 leading-relaxed">
+                        Match brands and creators based on actual campaign
+                        requirements instead of follower count alone.
+                    </p>
+
+                </div>
+
+
+                <div data-aos="fade-up" data-aos-delay="100"
+                    class="p-7 rounded-3xl bg-page border border-border hover:border-violet/30 hover:shadow-soft transition">
+
+                    <div class="w-11 h-11 bg-violetSoft text-violet rounded-xl flex items-center justify-center">
+                        <i data-lucide="user-round-check"></i>
+                    </div>
+
+                    <h3 class="font-bold text-lg mt-5">
+                        Vetted Creators
+                    </h3>
+
+                    <p class="text-sm text-slate mt-2 leading-relaxed">
+                        Build a creator network focused on relevance,
+                        content quality, audience and engagement.
+                    </p>
+
+                </div>
+
+
+                <div data-aos="fade-up" data-aos-delay="200"
+                    class="p-7 rounded-3xl bg-page border border-border hover:border-violet/30 hover:shadow-soft transition">
+
+                    <div class="w-11 h-11 bg-violetSoft text-violet rounded-xl flex items-center justify-center">
+                        <i data-lucide="headphones"></i>
+                    </div>
+
+                    <h3 class="font-bold text-lg mt-5">
+                        Personal Support
+                    </h3>
+
+                    <p class="text-sm text-slate mt-2 leading-relaxed">
+                        Brands get a dedicated human point of contact
+                        instead of navigating a complicated platform alone.
+                    </p>
+
+                </div>
+
+
+                <div data-aos="fade-up"
+                    class="p-7 rounded-3xl bg-page border border-border hover:border-violet/30 hover:shadow-soft transition">
+
+                    <div class="w-11 h-11 bg-violetSoft text-violet rounded-xl flex items-center justify-center">
+                        <i data-lucide="handshake"></i>
+                    </div>
+
+                    <h3 class="font-bold text-lg mt-5">
+                        Deal Management
+                    </h3>
+
+                    <p class="text-sm text-slate mt-2 leading-relaxed">
+                        Shivarch helps coordinate negotiation, deliverables,
+                        timelines and collaboration details.
+                    </p>
+
+                </div>
+
+
+                <div data-aos="fade-up" data-aos-delay="100"
+                    class="p-7 rounded-3xl bg-page border border-border hover:border-violet/30 hover:shadow-soft transition">
+
+                    <div class="w-11 h-11 bg-violetSoft text-violet rounded-xl flex items-center justify-center">
+                        <i data-lucide="layout-dashboard"></i>
+                    </div>
+
+                    <h3 class="font-bold text-lg mt-5">
+                        Creator Dashboard
+                    </h3>
+
+                    <p class="text-sm text-slate mt-2 leading-relaxed">
+                        Creators get a dedicated space for their profile,
+                        opportunities and campaign activity.
+                    </p>
+
+                </div>
+
+
+                <div data-aos="fade-up" data-aos-delay="200"
+                    class="p-7 rounded-3xl bg-page border border-border hover:border-violet/30 hover:shadow-soft transition">
+
+                    <div class="w-11 h-11 bg-violetSoft text-violet rounded-xl flex items-center justify-center">
+                        <i data-lucide="refresh-cw"></i>
+                    </div>
+
+                    <h3 class="font-bold text-lg mt-5">
+                        Repeatable Partnerships
+                    </h3>
+
+                    <p class="text-sm text-slate mt-2 leading-relaxed">
+                        Build long-term brand-creator relationships instead
+                        of treating every campaign as a one-time transaction.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         CREATOR NETWORK
+    ========================================================== -->
+
+    <section id="network" class="py-24 lg:py-28">
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
+
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+
+                <div data-aos="fade-right">
+
+                    <span class="text-xs uppercase tracking-[.2em] text-violet font-bold">
+                        Creator Network
+                    </span>
+
+                    <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mt-3">
+                        Explore creator profiles.
+                    </h2>
+
+                    <p class="text-slate mt-4 max-w-xl">
+                        Browse sample creator profiles across the niches
+                        Shivarch is built to serve.
+                    </p>
+
+                </div>
+
+                <button
+                    class="openBrandModalBtn bg-ink text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-violet transition">
+                    Request Creator Matches
+                </button>
+
+            </div>
+
+
+            <!-- Filters -->
+
+            <div data-aos="fade-up"
+                class="mt-10 p-4 bg-white border border-border rounded-2xl flex flex-col md:flex-row gap-4 justify-between items-center">
+
+                <div class="flex flex-wrap gap-2 w-full md:w-auto">
+
+                    <button
+                        class="niche-btn active bg-ink text-white px-4 py-2 rounded-full text-xs font-semibold"
+                        data-niche="all">
+                        All
+                    </button>
+
+                    <button class="niche-btn border border-border px-4 py-2 rounded-full text-xs font-semibold"
+                        data-niche="skincare">
+                        Skincare
+                    </button>
+
+                    <button class="niche-btn border border-border px-4 py-2 rounded-full text-xs font-semibold"
+                        data-niche="tech">
+                        AI & Tech
+                    </button>
+
+                    <button class="niche-btn border border-border px-4 py-2 rounded-full text-xs font-semibold"
+                        data-niche="study">
+                        Study
+                    </button>
+
+                    <button class="niche-btn border border-border px-4 py-2 rounded-full text-xs font-semibold"
+                        data-niche="motivation">
+                        Motivation
+                    </button>
+
+                    <button class="niche-btn border border-border px-4 py-2 rounded-full text-xs font-semibold"
+                        data-niche="lifestyle">
+                        Lifestyle
+                    </button>
+
+                </div>
+
+
+                <select id="followerFilter"
+                    class="border border-border rounded-xl px-4 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-violet/20 w-full md:w-auto">
+
+                    <option value="all">All follower ranges</option>
+                    <option value="10-25">10K – 25K</option>
+                    <option value="25-50">25K – 50K</option>
+                    <option value="50-100">50K – 100K</option>
+                    <option value="100plus">100K+</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Creator Cards -->
+
+            <div id="creatorGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-7">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         TESTIMONIALS SECTION
+    ========================================================== -->
+
+    <section id="testimonials" class="py-24 bg-white border-y border-border">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
+
+            <div class="text-center max-w-2xl mx-auto" data-aos="fade-up">
+                <span class="text-xs uppercase tracking-[.2em] text-violet font-bold">
+                    Success Stories
+                </span>
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mt-3">
+                    Trusted by modern brands
+                    <span class="gradient-text">& top creators.</span>
+                </h2>
+                <p class="text-slate mt-5 leading-relaxed">
+                    Here is what people are saying about their collaboration experience through Shivarch.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mt-14">
+
+                <!-- Testimonial 1 -->
+                <div data-aos="fade-up" class="bg-page border border-border rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 gap-1 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed">
+                            "Shivarch completely eliminated the back-and-forth communication nightmare. Our dedicated counsellor paired us with creators who drove genuine conversions."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-8 pt-6 border-t border-border">
+                        <div class="w-10 h-10 bg-violet/20 text-violet rounded-full flex items-center justify-center font-bold text-xs">
+                            SK
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Sameer Kapoor</p>
+                            <p class="text-xs text-slate">Head of Marketing, Lumina Skincare</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div data-aos="fade-up" data-aos-delay="100" class="bg-page border border-border rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 gap-1 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed">
+                            "As a tech creator, I hated dealing with contracts and pricing negotiations. Shivarch handles all the commercial logistics so I can focus purely on making videos."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-8 pt-6 border-t border-border">
+                        <div class="w-10 h-10 bg-violet/20 text-violet rounded-full flex items-center justify-center font-bold text-xs">
+                            RV
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Rohan Verma</p>
+                            <p class="text-xs text-slate">AI Creator (@future_ai_pulse)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div data-aos="fade-up" data-aos-delay="200" class="bg-page border border-border rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 gap-1 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-sm text-slate leading-relaxed">
+                            "Precision matching is real. Every creator suggested by the team understood our product ethos right from the very first campaign brief."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-8 pt-6 border-t border-border">
+                        <div class="w-10 h-10 bg-violet/20 text-violet rounded-full flex items-center justify-center font-bold text-xs">
+                            NP
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Neha Patel</p>
+                            <p class="text-xs text-slate">Brand Director, EdTech Global</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================================================
+         FAQ SECTION
+    ========================================================== -->
+
+    <section id="faq" class="py-24">
+        <div class="max-w-4xl mx-auto px-5 sm:px-6">
+
+            <div class="text-center max-w-2xl mx-auto" data-aos="fade-up">
+                <span class="text-xs uppercase tracking-[.2em] text-violet font-bold">
+                    FAQ
+                </span>
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mt-3">
+                    Frequently asked questions.
+                </h2>
+                <p class="text-slate mt-5 leading-relaxed">
+                    Got questions about how matching, onboarding, or deal management works? We've got answers.
+                </p>
+            </div>
+
+            <div class="mt-14 space-y-4" data-aos="fade-up">
+
+                <div class="bg-white border border-border rounded-2xl p-6">
+                    <h3 class="font-bold text-base text-ink">How does Shivarch match brands with creators?</h3>
+                    <p class="text-sm text-slate mt-2 leading-relaxed">
+                        We analyze multiple criteria including your campaign goals, target audience demographics, content style, niche specialty, and historical engagement rates to ensure maximum alignment.
+                    </p>
+                </div>
+
+                <div class="bg-white border border-border rounded-2xl p-6">
+                    <h3 class="font-bold text-base text-ink">Is it free for creators to join the network?</h3>
+                    <p class="text-sm text-slate mt-2 leading-relaxed">
+                        Yes! Joining the Shivarch creator network and accessing your dedicated creator dashboard is 100% free. We only coordinate commercial partnerships when you secure paid brand deals.
+                    </p>
+                </div>
+
+                <div class="bg-white border border-border rounded-2xl p-6">
+                    <h3 class="font-bold text-base text-ink">What is a dedicated campaign counsellor?</h3>
+                    <p class="text-sm text-slate mt-2 leading-relaxed">
+                        A dedicated campaign counsellor is your human point of contact at Shivarch who helps refine your brief, filters out incompatible profiles, manages negotiations, and tracks timelines.
+                    </p>
+                </div>
+
+                <div class="bg-white border border-border rounded-2xl p-6">
+                    <h3 class="font-bold text-base text-ink">How long does it take to receive creator matches?</h3>
+                    <p class="text-sm text-slate mt-2 leading-relaxed">
+                        Once you submit your campaign brief through our brand application form, our matching engine and counsellor team typically deliver curated creator recommendations within 24–48 hours.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================================================
+         TWO PATHWAYS
+    ========================================================== -->
+
+    <section class="py-24 bg-ink text-white">
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
+
+            <div class="text-center max-w-2xl mx-auto">
+
+                <span class="text-violet-300 text-xs uppercase tracking-[.2em] font-bold">
+                    Choose Your Path
+                </span>
+
+                <h2 class="text-4xl sm:text-5xl font-bold mt-3">
+                    One ecosystem.
+                    <br>
+                    Two ways to join.
+                </h2>
+
+            </div>
+
+
+            <div class="grid md:grid-cols-2 gap-6 mt-14">
+
+                <!-- Brand -->
+
+                <div data-aos="fade-right"
+                    class="bg-white/5 border border-white/10 rounded-[28px] p-8 sm:p-10 flex flex-col justify-between">
+
+                    <div>
+                        <div class="w-12 h-12 bg-violet rounded-2xl flex items-center justify-center">
+                            <i data-lucide="building-2"></i>
+                        </div>
+
+                        <h3 class="text-2xl font-bold mt-7">
+                            For Brands
+                        </h3>
+
+                        <p class="text-white/55 mt-3 leading-relaxed">
+                            Tell us what you're trying to achieve.
+                            We'll help identify the creators who make sense
+                            for your campaign.
+                        </p>
+
+                        <div class="mt-7 space-y-3 text-sm text-white/70">
+
+                            <div class="flex gap-3 items-center">
+                                <i data-lucide="check" class="w-4 h-4 text-violet-300 shrink-0"></i>
+                                Dedicated campaign counsellor
+                            </div>
+
+                            <div class="flex gap-3 items-center">
+                                <i data-lucide="check" class="w-4 h-4 text-violet-300 shrink-0"></i>
+                                Curated creator matches
+                            </div>
+
+                            <div class="flex gap-3 items-center">
+                                <i data-lucide="check" class="w-4 h-4 text-violet-300 shrink-0"></i>
+                                Negotiation & coordination
+                            </div>
+
+                            <div class="flex gap-3 items-center">
+                                <i data-lucide="check" class="w-4 h-4 text-violet-300 shrink-0"></i>
+                                Campaign management
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <button
+                        class="openBrandModalBtn w-full mt-9 bg-white text-ink hover:bg-violet hover:text-white py-4 rounded-xl font-semibold text-sm transition">
+                        Join as Brand
+                    </button>
+
+                </div>
+
+
+                <!-- Creator -->
+
+                <div data-aos="fade-left"
+                    class="bg-violet rounded-[28px] p-8 sm:p-10 flex flex-col justify-between">
+
+                    <div>
+                        <div class="w-12 h-12 bg-white text-violet rounded-2xl flex items-center justify-center">
+                            <i data-lucide="video"></i>
+                        </div>
+
+                        <h3 class="text-2xl font-bold mt-7">
+                            For Creators
+                        </h3>
+
+                        <p class="text-white/75 mt-3 leading-relaxed">
+                            Create your profile once.
+                            Let Shivarch find relevant brand opportunities
+                            that fit your content and audience.
+                        </p>
+
+                        <div class="mt-7 space-y-3 text-sm text-white/90">
+
+                            <div class="flex gap-3 items-center">
+                                <i data-lucide="check" class="w-4 h-4 shrink-0"></i>
+                                Free creator account
+                            </div>
+
+                            <div class="flex gap-3 items-center">
+                                <i data-lucide="check" class="w-4 h-4 shrink-0"></i>
+                                Personal creator dashboard
+                            </div>
+
+                            <div class="flex gap-3 items-center">
+                                <i data-lucide="check" class="w-4 h-4 shrink-0"></i>
+                                Relevant brand matching
+                            </div>
+
+                            <div class="flex gap-3 items-center">
+                                <i data-lucide="check" class="w-4 h-4 shrink-0"></i>
+                                Deal coordination
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <button
+                        class="openCreatorModalBtn w-full mt-9 bg-white text-violet hover:bg-ink hover:text-white py-4 rounded-xl font-semibold text-sm transition">
+                        Join as Creator
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         FINAL CTA
+    ========================================================== -->
+
+    <section class="py-24">
+
+        <div class="max-w-5xl mx-auto px-5 sm:px-6">
+
+            <div data-aos="zoom-in"
+                class="relative overflow-hidden bg-gradient-to-br from-violet to-violetDark rounded-[32px] p-10 sm:p-16 text-center text-white shadow-premium">
+
+                <div class="absolute inset-0 opacity-25 pointer-events-none">
+                    <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white blur-3xl"></div>
+                    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-blue-400 blur-3xl"></div>
+                </div>
+
+                <div class="relative z-10">
+
+                    <p class="text-white/70 text-xs uppercase tracking-[.2em] font-semibold">
+                        The next collaboration starts here
+                    </p>
+
+                    <h2 class="text-4xl sm:text-6xl font-bold tracking-tight mt-4">
+                        Find the right match.
+                    </h2>
+
+                    <p class="max-w-xl mx-auto text-white/75 mt-5 leading-relaxed">
+                        Brands get the right creators.
+                        Creators get the right opportunities.
+                        Shivarch handles the connection.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row justify-center gap-3 mt-9">
+
+                        <button
+                            class="openBrandModalBtn bg-white text-violet hover:bg-ink hover:text-white px-7 py-4 rounded-full text-sm font-semibold transition">
+                            Join as a Brand
+                        </button>
+
+                        <button
+                            class="openCreatorModalBtn border border-white/30 hover:bg-white/10 px-7 py-4 rounded-full text-sm font-semibold transition">
+                            Join as a Creator
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         MODAL
+    ========================================================== -->
+
+    <div id="campaignModal"
+        class="hidden fixed inset-0 z-[100] bg-ink/70 backdrop-blur-md items-center justify-center p-4">
+
+        <div
+            class="modal-enter bg-page w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-[28px] shadow-premium relative">
+
+            <button id="closeModalBtn"
+                class="absolute right-5 top-5 w-9 h-9 bg-white border border-border rounded-full flex items-center justify-center hover:bg-ink hover:text-white transition z-10">
+
+                <i data-lucide="x" class="w-4 h-4"></i>
+
+            </button>
+
+
+            <!-- BRAND FORM -->
+
+            <div id="brandFormContainer" class="p-7 sm:p-10">
+
+                <div class="w-12 h-12 bg-ink text-white rounded-2xl flex items-center justify-center">
+                    <i data-lucide="building-2"></i>
+                </div>
+
+                <p class="text-violet text-xs uppercase tracking-widest font-bold mt-7">
+                    Brand Partnership
+                </p>
+
+                <h2 class="text-3xl font-bold mt-2">
+                    Tell us what you're looking for.
+                </h2>
+
+                <p class="text-sm text-slate mt-3 leading-relaxed">
+                    Submit your requirements and a Shivarch counsellor
+                    will review your campaign.
+                </p>
+
+
+                <form id="brandForm" class="mt-7 space-y-4">
+
+                    <input required name="brandName" type="text"
+                        placeholder="Brand / Company Name"
+                        class="form-input">
+
+                    <input required name="contactName" type="text"
+                        placeholder="Your Name"
+                        class="form-input">
+
+                    <input required name="email" type="email"
+                        placeholder="Work Email"
+                        class="form-input">
+
+                    <input required name="phone" type="tel"
+                        placeholder="WhatsApp Number"
+                        class="form-input">
+
+                    <select name="niche" class="form-input">
+
+                        <option value="">Select Campaign Niche</option>
+                        <option>Skincare & Beauty</option>
+                        <option>AI & Technology</option>
+                        <option>Study & Education</option>
+                        <option>Motivation</option>
+                        <option>Lifestyle & Fitness</option>
+                        <option>Other</option>
+
+                    </select>
+
+                    <textarea name="campaign" rows="4"
+                        placeholder="Tell us about your product, campaign goal, creator requirements and approximate budget..."
+                        class="form-input resize-none"></textarea>
+
+                    <button type="submit"
+                        class="w-full bg-ink hover:bg-violet text-white py-4 rounded-xl font-semibold text-sm transition">
+                        Submit Campaign Brief
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- CREATOR FORM -->
+
+            <div id="creatorFormContainer" class="hidden p-7 sm:p-10">
+
+                <div class="w-12 h-12 bg-violet text-white rounded-2xl flex items-center justify-center">
+                    <i data-lucide="video"></i>
+                </div>
+
+                <p class="text-violet text-xs uppercase tracking-widest font-bold mt-7">
+                    Creator Network
+                </p>
+
+                <h2 class="text-3xl font-bold mt-2">
+                    Build your creator profile.
+                </h2>
+
+                <p class="text-sm text-slate mt-3 leading-relaxed">
+                    Create your profile once and let Shivarch
+                    identify relevant brand opportunities.
+                </p>
+
+
+                <form id="creatorForm" class="mt-7 space-y-4">
+
+                    <input required name="name" type="text"
+                        placeholder="Full Name"
+                        class="form-input">
+
+                    <input required name="social" type="url"
+                        placeholder="Instagram / YouTube Profile URL"
+                        class="form-input">
+
+                    <input required name="email" type="email"
+                        placeholder="Email Address"
+                        class="form-input">
+
+                    <input required name="phone" type="tel"
+                        placeholder="WhatsApp Number"
+                        class="form-input">
+
+                    <select name="niche" class="form-input">
+
+                        <option value="">Select Your Primary Niche</option>
+                        <option>Skincare & Beauty</option>
+                        <option>AI & Technology</option>
+                        <option>Study & Education</option>
+                        <option>Motivation</option>
+                        <option>Lifestyle & Fitness</option>
+
+                    </select>
+
+                    <select name="followers" class="form-input">
+
+                        <option value="">Select Follower Range</option>
+                        <option>10K – 25K</option>
+                        <option>25K – 50K</option>
+                        <option>50K – 100K</option>
+                        <option>100K+</option>
+
+                    </select>
+
+                    <button type="submit"
+                        class="w-full bg-violet hover:bg-violetDark text-white py-4 rounded-xl font-semibold text-sm transition">
+                        Create Creator Profile
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- SUCCESS -->
+
+            <div id="successContainer" class="hidden p-10 text-center">
+
+                <div
+                    class="w-16 h-16 mx-auto bg-violetSoft text-violet rounded-full flex items-center justify-center">
+
+                    <i data-lucide="check" class="w-8 h-8"></i>
+
+                </div>
+
+                <h2 class="text-3xl font-bold mt-6">
+                    You're on the list.
+                </h2>
+
+                <p class="text-sm text-slate max-w-sm mx-auto mt-3 leading-relaxed">
+                    Your information has been received.
+                    The Shivarch team will review your submission
+                    and contact you with the next step.
+                </p>
+
+                <button id="closeSuccessBtn"
+                    class="mt-8 bg-ink text-white px-7 py-3 rounded-full text-sm font-semibold hover:bg-violet transition">
+                    Done
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+
+    <footer class="bg-white border-t border-border">
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-12">
+
+            <div class="flex flex-col md:flex-row justify-between gap-8">
+
+                <div>
+
+                    <a href="#" class="flex items-center gap-2">
+
+                        <div
+                            class="w-8 h-8 bg-ink text-white rounded-lg flex items-center justify-center text-xs font-bold">
+                            S
+                        </div>
+
+                        <span class="font-bold">
+                            SHIVARCH<span class="text-violet">.</span>
+                        </span>
+
+                    </a>
+
+                    <p class="text-sm text-slate mt-3 max-w-sm">
+                        The infrastructure connecting the right brands
+                        with the right creators.
+                    </p>
+
+                </div>
+
+
+                <div class="flex gap-10 text-sm">
+
+                    <div>
+                        <p class="font-semibold mb-3">Platform</p>
+
+                        <div class="space-y-2 text-slate">
+                            <a href="#how-it-works" class="block hover:text-violet">
+                                How It Works
+                            </a>
+
+                            <a href="#network" class="block hover:text-violet">
+                                Creator Network
+                            </a>
+
+                            <a href="#why" class="block hover:text-violet">
+                                Why Shivarch
+                            </a>
+
+                            <a href="#testimonials" class="block hover:text-violet">
+                                Testimonials
+                            </a>
+
+                            <a href="#faq" class="block hover:text-violet">
+                                FAQ
+                            </a>
+                        </div>
+                    </div>
+
+
+                    <div>
+                        <p class="font-semibold mb-3">Join</p>
+
+                        <div class="space-y-2 text-slate">
+
+                            <button class="openBrandModalBtn block hover:text-violet text-left">
+                                For Brands
+                            </button>
+
+                            <button class="openCreatorModalBtn block hover:text-violet text-left">
+                                For Creators
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="border-t border-border mt-10 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate">
+
+                <p>
+                    © 2026 Shivarch. All rights reserved.
+                </p>
+
+                <p>
+                    Perfect Brands. Perfect Creators.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================================
+         AOS
+    ========================================================== -->
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+    <!-- =========================================================
+         CUSTOM STYLES FOR FORMS
+    ========================================================== -->
+
+    <style>
+        .form-input {
+            width: 100%;
+            background: white;
+            border: 1px solid #E7E7EC;
+            border-radius: 12px;
+            padding: 13px 15px;
+            font-size: 13px;
+            color: #0B1020;
+            outline: none;
+            transition: .2s;
+        }
+
+        .form-input::placeholder {
+            color: #8A8F9D;
+        }
+
+        .form-input:focus {
+            border-color: #6C5CE7;
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, .10);
+        }
+    </style>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            /* ---------------------------------------------
+               INITIALIZE LIBRARIES
+            --------------------------------------------- */
+
+            AOS.init({
+                once: true,
+                offset: 60,
+                duration: 700,
+                easing: "ease-out-cubic"
+            });
+
+            lucide.createIcons();
+
+
+            /* ---------------------------------------------
+               MOBILE MENU
+            --------------------------------------------- */
+
+            const mobileMenuBtn =
+                document.getElementById("mobileMenuBtn");
+
+            const mobileMenu =
+                document.getElementById("mobileMenu");
+
+            mobileMenuBtn.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+
+
+            document.querySelectorAll(".mobile-link")
+                .forEach(link => {
+
+                    link.addEventListener("click", () => {
+                        mobileMenu.classList.add("hidden");
+                    });
+
+                });
+
+
+            /* ---------------------------------------------
+               CREATOR DATA
+            --------------------------------------------- */
+
+            const creators = [
+
+                {
+                    name: "Maya Lin",
+                    initials: "ML",
+                    username: "@skinby_maya_user",
+                    niche: "skincare",
+                    nicheLabel: "Skincare & Beauty",
+                    followers: 28,
+                    followersLabel: "28.4K",
+                    engagement: "4.2%",
+                    description:
+                        "Skincare routines, ingredient education and beauty content."
+                },
+
+                {
+                    name: "Rohan Verma",
+                    initials: "RV",
+                    username: "@future_ai_pulse",
+                    niche: "tech",
+                    nicheLabel: "AI & Technology",
+                    followers: 85,
+                    followersLabel: "85K",
+                    engagement: "4.8%",
+                    description:
+                        "AI tools, SaaS, automation and practical technology."
+                },
+
+                {
+                    name: "Aditya Kulkarni",
+                    initials: "AK",
+                    username: "@studysphere_in",
+                    niche: "study",
+                    nicheLabel: "Study & Education",
+                    followers: 62,
+                    followersLabel: "62.3K",
+                    engagement: "5.2%",
+                    description:
+                        "Productivity, study systems, education and student life."
+                },
+
+                {
+                    name: "Karan Singhania",
+                    initials: "KS",
+                    username: "@mindset_architect",
+                    niche: "motivation",
+                    nicheLabel: "Motivation",
+                    followers: 115,
+                    followersLabel: "115K",
+                    engagement: "3.9%",
+                    description:
+                        "Mindset, discipline, personal development and performance."
+                },
+
+                {
+                    name: "Tanvi Pillai",
+                    initials: "TP",
+                    username: "@tanvi_lifestyle",
+                    niche: "lifestyle",
+                    nicheLabel: "Lifestyle & Fitness",
+                    followers: 45,
+                    followersLabel: "45K",
+                    engagement: "4.6%",
+                    description:
+                        "Lifestyle, wellness, fitness and everyday routines."
+                },
+
+                {
+                    name: "Nikhil Sundaram",
+                    initials: "NS",
+                    username: "@codewithnikhil_ai",
+                    niche: "tech",
+                    nicheLabel: "AI & Technology",
+                    followers: 92,
+                    followersLabel: "92K",
+                    engagement: "5.4%",
+                    description:
+                        "Python, AI, automation and machine learning content."
+                }
+
+            ];
+
+
+            /* ---------------------------------------------
+               CREATOR GRID
+            --------------------------------------------- */
+
+            const creatorGrid =
+                document.getElementById("creatorGrid");
+
+
+            function renderCreators(list) {
+
+                creatorGrid.innerHTML = "";
+
+                if (!list.length) {
+
+                    creatorGrid.innerHTML = `
+                        <div class="md:col-span-2 lg:col-span-3 text-center py-16">
+                            <div class="w-12 h-12 bg-violetSoft text-violet rounded-full mx-auto flex items-center justify-center">
+                                <i data-lucide="search-x"></i>
+                            </div>
+
+                            <h3 class="font-bold mt-4">
+                                No creators found
+                            </h3>
+
+                            <p class="text-sm text-slate mt-1">
+                                Try another niche or follower range.
+                            </p>
+                        </div>
+                    `;
+
+                    lucide.createIcons();
+
+                    return;
+                }
+
+
+                list.forEach((creator, index) => {
+
+                    const card = document.createElement("div");
+
+                    card.className =
+                        "creator-card bg-white border border-border rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1 hover:shadow-soft transition";
+
+                    card.dataset.niche = creator.niche;
+                    card.dataset.followers = creator.followers;
+
+                    card.innerHTML = `
+
+                        <div>
+
+                            <div class="flex items-center gap-3">
+
+                                <div class="w-12 h-12 rounded-full bg-ink text-white flex items-center justify-center text-sm font-bold shrink-0">
+                                    ${creator.initials}
+                                </div>
+
+                                <div>
+
+                                    <h3 class="font-bold">
+                                        ${creator.name}
+                                    </h3>
+
+                                    <p class="text-xs text-violet username-blur">
+                                        ${creator.username}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="grid grid-cols-2 gap-3 mt-6">
+
+                                <div class="bg-page rounded-xl p-3 border border-border">
+
+                                    <p class="text-[9px] uppercase tracking-widest text-slate">
+                                        Followers
+                                    </p>
+
+                                    <p class="font-bold text-sm mt-1">
+                                        ${creator.followersLabel}
+                                    </p>
+
+                                </div>
+
+
+                                <div class="bg-page rounded-xl p-3 border border-border">
+
+                                    <p class="text-[9px] uppercase tracking-widest text-slate">
+                                        Engagement
+                                    </p>
+
+                                    <p class="font-bold text-sm mt-1">
+                                        ${creator.engagement}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="mt-6">
+
+                                <span class="inline-flex bg-violetSoft text-violet px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wide">
+                                    ${creator.nicheLabel}
+                                </span>
+
+                                <p class="text-sm text-slate mt-3 leading-relaxed">
+                                    ${creator.description}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            class="openBrandModalBtn w-full mt-6 border border-border hover:border-violet hover:bg-violet hover:text-white py-3 rounded-xl text-xs font-semibold transition">
+
+                            Request This Creator
+
+                        </button>
+
+                    `;
+
+                    creatorGrid.appendChild(card);
+
+                });
+
+
+                attachBrandButtons();
+
+                lucide.createIcons();
+
+            }
+
+
+            renderCreators(creators);
+
+
+            /* ---------------------------------------------
+               CREATOR FILTERS
+            --------------------------------------------- */
+
+            let selectedNiche = "all";
+            let selectedFollowers = "all";
+
+
+            function filterCreators() {
+
+                const filtered = creators.filter(creator => {
+
+                    const nicheMatch =
+                        selectedNiche === "all" ||
+                        creator.niche === selectedNiche;
+
+
+                    let followerMatch = true;
+
+                    if (selectedFollowers === "10-25") {
+                        followerMatch =
+                            creator.followers >= 10 &&
+                            creator.followers <= 25;
+                    }
+
+                    if (selectedFollowers === "25-50") {
+                        followerMatch =
+                            creator.followers > 25 &&
+                            creator.followers <= 50;
+                    }
+
+                    if (selectedFollowers === "50-100") {
+                        followerMatch =
+                            creator.followers > 50 &&
+                            creator.followers <= 100;
+                    }
+
+                    if (selectedFollowers === "100plus") {
+                        followerMatch =
+                            creator.followers > 100;
+                    }
+
+
+                    return nicheMatch && followerMatch;
+
+                });
+
+
+                renderCreators(filtered);
+
+            }
+
+
+            document.querySelectorAll(".niche-btn")
+                .forEach(button => {
+
+                    button.addEventListener("click", () => {
+
+                        document.querySelectorAll(".niche-btn")
+                            .forEach(btn => {
+
+                                btn.classList.remove(
+                                    "bg-ink",
+                                    "text-white"
+                                );
+
+                                btn.classList.add(
+                                    "border",
+                                    "border-border"
+                                );
+
+                            });
+
+
+                        button.classList.remove(
+                            "border",
+                            "border-border"
+                        );
+
+                        button.classList.add(
+                            "bg-ink",
+                            "text-white"
+                        );
+
+
+                        selectedNiche =
+                            button.dataset.niche;
+
+                        filterCreators();
+
+                    });
+
+                });
+
+
+            document.getElementById("followerFilter")
+                .addEventListener("change", event => {
+
+                    selectedFollowers =
+                        event.target.value;
+
+                    filterCreators();
+
+                });
+
+
+            /* ---------------------------------------------
+               MODAL
+            --------------------------------------------- */
+
+            const modal =
+                document.getElementById("campaignModal");
+
+            const brandFormContainer =
+                document.getElementById("brandFormContainer");
+
+            const creatorFormContainer =
+                document.getElementById("creatorFormContainer");
+
+            const successContainer =
+                document.getElementById("successContainer");
+
+
+            function openModal(type) {
+
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+
+                document.body.style.overflow = "hidden";
+
+                successContainer.classList.add("hidden");
+
+
+                if (type === "brand") {
+
+                    brandFormContainer.classList.remove("hidden");
+                    creatorFormContainer.classList.add("hidden");
+
+                } else {
+
+                    creatorFormContainer.classList.remove("hidden");
+                    brandFormContainer.classList.add("hidden");
+
+                }
+
+            }
+
+
+            function closeModal() {
+
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+
+                document.body.style.overflow = "";
+
+            }
+
+
+            function attachBrandButtons() {
+
+                document.querySelectorAll(".openBrandModalBtn")
+                    .forEach(button => {
+
+                        button.onclick = () => openModal("brand");
+
+                    });
+
+            }
+
+
+            document.querySelectorAll(".openBrandModalBtn")
+                .forEach(button => {
+
+                    button.addEventListener("click", () => {
+                        openModal("brand");
+                    });
+
+                });
+
+
+            document.querySelectorAll(".openCreatorModalBtn")
+                .forEach(button => {
+
+                    button.addEventListener("click", () => {
+                        openModal("creator");
+                    });
+
+                });
+
+
+            document.getElementById("closeModalBtn")
+                .addEventListener("click", closeModal);
+
+
+            modal.addEventListener("click", event => {
+
+                if (event.target === modal) {
+                    closeModal();
+                }
+
+            });
+
+
+            document.addEventListener("keydown", event => {
+
+                if (event.key === "Escape") {
+                    closeModal();
+                }
+
+            });
+
+
+            /* ---------------------------------------------
+               FORM SUBMISSION
+            --------------------------------------------- */
+
+            function showSuccess() {
+
+                brandFormContainer.classList.add("hidden");
+                creatorFormContainer.classList.add("hidden");
+                successContainer.classList.remove("hidden");
+
+                lucide.createIcons();
+
+            }
+
+
+            document.getElementById("brandForm")
+                .addEventListener("submit", event => {
+
+                    event.preventDefault();
+
+                    showSuccess();
+
+                });
+
+
+            document.getElementById("creatorForm")
+                .addEventListener("submit", event => {
+
+                    event.preventDefault();
+
+                    showSuccess();
+
+                });
+
+
+            document.getElementById("closeSuccessBtn")
+                .addEventListener("click", () => {
+
+                    document.getElementById("brandForm").reset();
+                    document.getElementById("creatorForm").reset();
+
+                    closeModal();
+
+                    successContainer.classList.add("hidden");
+
+                });
+
+
+        });
+
+    </script>
+
+</body>
+
+</html>
