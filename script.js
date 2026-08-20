@@ -2,21 +2,21 @@ document.addEventListener("DOMContentLoaded", () => {
   /* =========================================================
      CONFIG & SETUP
      ========================================================= */
-  const SHIVARCH_EMAIL = "morearvik@gmail.com";
-  const INSTAGRAM_URL = "https://instagram.com/sharayu.core";
-  const DEFAULT_EMAIL_SUBJECT = "Interested to work with shivarch";
+  const SHIVARCH_EMAIL = "collaborations.shivarch@gmail.com";
+  const INSTAGRAM_URL = "https://instagram.com/shivarch.ig";
+  const DEFAULT_EMAIL_SUBJECT = "Interested to work with shivarch.";
 
-  // Initialize AOS (Animate On Scroll) library if loaded
+  // Initialize AOS (Animate On Scroll) library safely with smooth settings
   if (typeof AOS !== "undefined") {
     AOS.init({
       once: true,
-      duration: 700,
-      offset: 60,
-      easing: "ease-out-cubic"
+      duration: 800,
+      offset: 50,
+      easing: "cubic-bezier(0.16, 1, 0.3, 1)"
     });
   }
 
-  // Initialize Lucide icons if loaded
+  // Initialize Lucide icons safely
   if (typeof lucide !== "undefined") {
     lucide.createIcons();
   }
@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     MOBILE MENU
+     MOBILE NAVIGATION DRAWER
      ========================================================= */
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const mobileMenu = document.getElementById("mobileMenu");
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     CREATOR FILTER SYSTEM
+     CREATOR FILTER SYSTEM WITH FADE ANIMATION
      ========================================================= */
   const nicheButtons = document.querySelectorAll(".niche-btn");
   const creatorCards = document.querySelectorAll(".creator-card");
@@ -82,29 +82,37 @@ document.addEventListener("DOMContentLoaded", () => {
     button.addEventListener("click", () => {
       const selected = button.dataset.niche;
 
-      // Update button active state styling
+      // Update button active state styling with smooth transition
       nicheButtons.forEach(btn => {
-        btn.classList.remove("bg-brand-700", "text-white");
-        btn.classList.add("bg-background", "border", "border-border", "text-muted");
+        btn.classList.remove("bg-brand-500", "text-white", "shadow-sm");
+        btn.classList.add("bg-white/5", "border", "border-white/10", "text-muted");
       });
 
-      button.classList.remove("bg-background", "border", "border-border", "text-muted");
-      button.classList.add("bg-brand-700", "text-white");
+      button.classList.remove("bg-white/5", "border", "border-white/10", "text-muted");
+      button.classList.add("bg-brand-500", "text-white", "shadow-sm");
 
-      // Filter visible creator cards
+      // Filter visible creator cards with smooth transition effect
       creatorCards.forEach(card => {
         const niche = card.dataset.niche;
         if (selected === "all" || niche === selected) {
+          card.style.opacity = "0";
           card.classList.remove("hidden");
+          setTimeout(() => {
+            card.style.transition = "opacity 0.4s ease, transform 0.4s ease";
+            card.style.opacity = "1";
+          }, 50);
         } else {
-          card.classList.add("hidden");
+          card.style.opacity = "0";
+          setTimeout(() => {
+            card.classList.add("hidden");
+          }, 300);
         }
       });
     });
   });
 
   /* =========================================================
-     MODALS & GUIDE TAB CONTROLLER
+     MODALS & GUIDE CONTROLLER
      ========================================================= */
   const modal = document.getElementById("campaignModal");
   const closeModalBtn = document.getElementById("closeModalBtn");
@@ -156,7 +164,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function openGuideModal() {
     if (!emailGuideModal) return;
 
-    // Configure dynamic action links inside guide modal
     const encodedSubject = encodeURIComponent(DEFAULT_EMAIL_SUBJECT);
     const encodedBody = encodeURIComponent(activeBody.replace(/\r\n/g, "\n").trim());
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${SHIVARCH_EMAIL}&su=${encodedSubject}&body=${encodedBody}`;
@@ -237,9 +244,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const requirements = formData.get("requirements") || "";
 
       activeSubject = DEFAULT_EMAIL_SUBJECT;
-      activeBody = `Hello Shivarch Team,
+      activeBody = `Hello shivarch. Team,
 
-I am interested in working with Shivarch as a brand.
+I am interested in working with shivarch. as a brand.
 
 BRAND DETAILS
 -------------------------
@@ -258,7 +265,6 @@ Please get in touch with us for further steps.
 Regards,
 ${contactName}`;
 
-      // Copy compiled content to clipboard immediately
       copyToClipboard(`To: ${SHIVARCH_EMAIL}\nSubject: ${activeSubject}\n\n${activeBody}`);
       showConstructionScreen();
     });
@@ -277,9 +283,9 @@ ${contactName}`;
       const followers = formData.get("followers") || "";
 
       activeSubject = DEFAULT_EMAIL_SUBJECT;
-      activeBody = `Hello Shivarch Team,
+      activeBody = `Hello shivarch. Team,
 
-I would like to join the Shivarch Creator Network.
+I would like to join the shivarch. Creator Network.
 
 CREATOR DETAILS
 -------------------------
@@ -295,7 +301,6 @@ Please review my profile for potential brand collaborations.
 Regards,
 ${name}`;
 
-      // Copy compiled content to clipboard immediately
       copyToClipboard(`To: ${SHIVARCH_EMAIL}\nSubject: ${activeSubject}\n\n${activeBody}`);
       showConstructionScreen();
     });
@@ -324,7 +329,7 @@ ${name}`;
   if (copyWholeDraftBtn) {
     copyWholeDraftBtn.addEventListener("click", () => {
       copyToClipboard(`To: ${SHIVARCH_EMAIL}\nSubject: ${activeSubject}\n\n${activeBody}`);
-      copyWholeDraftBtn.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-green-600"></i> Draft Details Copied!`;
+      copyWholeDraftBtn.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-green-400"></i> Draft Details Copied!`;
       if (typeof lucide !== "undefined") lucide.createIcons();
 
       setTimeout(() => {
@@ -345,9 +350,7 @@ ${name}`;
     });
   }
 
-  /* =========================================================
-     INSTAGRAM LINKS DYNAMIC BINDING
-     ========================================================= */
+  // Instagram Bindings
   document.querySelectorAll(`a[href="${INSTAGRAM_URL}"]`).forEach(link => {
     link.setAttribute("href", INSTAGRAM_URL);
   });

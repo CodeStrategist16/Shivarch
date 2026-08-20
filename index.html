@@ -4,10 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shivarch connects the right brands with the right creators through curated influencer partnerships and campaign management.">
-  <meta name="theme-color" content="#5B4BFF">
+  <meta name="description" content="shivarch. helps brands discover the right creators, build high-fit partnerships, and execute campaigns without the complexity of traditional influencer marketing.">
+  <meta name="theme-color" content="#BD212C">
 
-  <title>Shivarch — Where Brands Meet the Right Creators</title>
+  <!-- Open Graph / Social Sharing Meta Tags -->
+  <meta property="og:title" content="shivarch. — Where Brands Meet the Right Creators">
+  <meta property="og:description" content="The smarter way to connect brands with creators.">
+  <meta property="og:type" content="website">
+
+  <title>shivarch. — Where Brands Meet the Right Creators</title>
 
   <!-- Tailwind CSS Configuration -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -17,31 +22,36 @@
         extend: {
           colors: {
             brand: {
-              50: '#F5F3FF',
-              100: '#EDE9FE',
-              200: '#DDD6FE',
-              300: '#C4B5FD',
-              400: '#A78BFA',
-              500: '#8B5CF6',
-              600: '#7C3AED',
-              700: '#5B4BFF',
-              800: '#4035C9',
-              900: '#312E81'
+              50: '#FDF2F2',
+              100: '#FCE8E8',
+              200: '#F7C5C7',
+              300: '#F09396',
+              400: '#E5575C',
+              500: '#BD212C', // American Red
+              600: '#A31B24',
+              700: '#BD212C',
+              800: '#282D33', // Gunmetal
+              900: '#1A1E22'
             },
-            ink: '#111827',
-            muted: '#667085',
-            surface: '#FFFFFF',
-            background: '#F8F9FC',
-            border: '#E5E7EB',
-            success: '#16A34A'
+            tangerine: '#FBA917',
+            gunmetal: '#282D33',
+            dimGray: '#6E676F',
+            crispWhite: '#FBFFFE',
+            ink: '#FBFFFE',
+            muted: '#D1D5DB',
+            surface: 'rgba(40, 45, 51, 0.75)',
+            background: '#282D33',
+            border: 'rgba(255, 255, 255, 0.1)',
+            success: '#22C55E'
           },
           fontFamily: {
             sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
             display: ['DM Sans', 'Inter', 'sans-serif']
           },
           boxShadow: {
-            soft: '0 10px 40px rgba(17, 24, 39, 0.06)',
-            card: '0 20px 50px rgba(17, 24, 39, 0.08)'
+            soft: '0 10px 40px rgba(0, 0, 0, 0.2)',
+            card: '0 20px 50px rgba(0, 0, 0, 0.3)',
+            glow: '0 0 35px rgba(189, 33, 44, 0.35)'
           }
         }
       }
@@ -61,124 +71,57 @@
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="style.css">
-
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Inter, sans-serif;
-    }
-
-    .font-display {
-      font-family: "DM Sans", sans-serif;
-    }
-
-    .username-blur {
-      filter: blur(4px);
-      user-select: none;
-    }
-
-    .gradient-text {
-      background: linear-gradient(135deg, #5B4BFF, #8B5CF6);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-glow {
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      background: rgba(91, 75, 255, 0.10);
-      filter: blur(100px);
-      border-radius: 9999px;
-      pointer-events: none;
-    }
-
-    .modal-enter {
-      animation: modalEnter 0.25s ease-out;
-    }
-
-    @keyframes modalEnter {
-      from {
-        opacity: 0;
-        transform: translateY(15px) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .pulse-dot {
-      animation: pulseDot 2s infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 0.5;
-        transform: scale(0.85);
-      }
-    }
-  </style>
 </head>
 
-<body class="bg-background text-ink antialiased overflow-x-hidden">
+<body class="bg-gunmetal text-crispWhite antialiased overflow-x-hidden selection:bg-brand-500 selection:text-white">
 
   <!-- ========================================================= -->
   <!-- ANNOUNCEMENT BANNER                                       -->
   <!-- ========================================================= -->
-  <div class="bg-ink text-white text-xs sm:text-sm py-2.5 px-5 text-center">
-    <span class="inline-flex items-center gap-2">
-      <span class="w-1.5 h-1.5 rounded-full bg-brand-400 pulse-dot" aria-hidden="true"></span>
-      Shivarch is currently onboarding brands & creators
+  <div class="bg-black/40 backdrop-blur-md text-crispWhite text-xs sm:text-sm py-2.5 px-5 text-center font-medium relative overflow-hidden border-b border-white/10">
+    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-shimmer"></div>
+    <span class="inline-flex items-center gap-2 relative z-10">
+      <span class="w-1.5 h-1.5 rounded-full bg-tangerine animate-ping" aria-hidden="true"></span>
+      Creator partnerships, made smarter.
     </span>
   </div>
 
   <!-- ========================================================= -->
   <!-- NAVIGATION BAR                                            -->
   <!-- ========================================================= -->
-  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-border">
+  <nav class="sticky top-0 z-40 bg-[#282D33]/85 backdrop-blur-xl border-b border-white/10 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-5 lg:px-10">
       <div class="h-20 flex items-center justify-between">
 
         <!-- Logo -->
-        <a href="#" class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center font-bold">
-            S
-          </div>
-          <span class="font-display text-xl font-bold tracking-tight">
-            SHIVARCH<span class="text-brand-700">.</span>
+        <a href="#" class="flex items-center gap-2.5 group" aria-label="shivarch. Home">
+          <img src="logo.png" alt="shivarch. logo" class="w-10 h-10 rounded-xl object-cover shadow-md shadow-brand-500/20 group-hover:scale-110 group-hover:rotate-3 transition duration-300">
+          <span class="font-display text-xl font-bold tracking-tight text-crispWhite group-hover:text-brand-500 transition">
+            shivarch<span class="text-brand-500">.</span>
           </span>
         </a>
 
         <!-- Desktop Navigation Links -->
         <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-muted">
-          <a href="#how-it-works" class="hover:text-brand-700 transition">How It Works</a>
-          <a href="#brands" class="hover:text-brand-700 transition">For Brands</a>
-          <a href="#creators" class="hover:text-brand-700 transition">For Creators</a>
-          <a href="#network" class="hover:text-brand-700 transition">Creator Network</a>
-          <a href="#why-shivarch" class="hover:text-brand-700 transition">Why Shivarch</a>
+          <a href="#how-it-works" class="hover:text-brand-500 transition hover:-translate-y-0.5">How It Works</a>
+          <a href="#brands" class="hover:text-brand-500 transition hover:-translate-y-0.5">Brands</a>
+          <a href="#creators" class="hover:text-brand-500 transition hover:-translate-y-0.5">Creators</a>
+          <a href="#network" class="hover:text-brand-500 transition hover:-translate-y-0.5">Creator Network</a>
+          <a href="#why-shivarch" class="hover:text-brand-500 transition hover:-translate-y-0.5">Why shivarch.</a>
         </div>
 
         <!-- Desktop Action Buttons -->
         <div class="hidden md:flex items-center gap-3">
-          <button class="openBrandModalBtn px-5 py-2.5 rounded-full border border-brand-700 text-brand-700 text-xs font-semibold hover:bg-brand-700 hover:text-white transition">
-            Join as Brand
+          <button class="openBrandModalBtn px-5 py-2.5 rounded-full border border-brand-500 text-brand-500 text-xs font-semibold hover:bg-brand-500 hover:text-white transition-all duration-300 hover:shadow-glow transform hover:-translate-y-0.5">
+            Join as a Brand
           </button>
-          <button class="openCreatorModalBtn px-5 py-2.5 rounded-full bg-brand-700 text-white text-xs font-semibold hover:bg-brand-800 transition shadow-sm">
-            Join as Creator
+          <button class="openCreatorModalBtn px-5 py-2.5 rounded-full bg-brand-500 text-white text-xs font-semibold hover:bg-brand-600 transition-all duration-300 hover:shadow-glow transform hover:-translate-y-0.5">
+            Join as a Creator
           </button>
         </div>
 
         <!-- Mobile Menu Toggle Button -->
-        <button id="mobileMenuBtn" aria-label="Toggle Navigation Menu" class="lg:hidden w-10 h-10 rounded-xl border border-border flex items-center justify-center">
+        <button id="mobileMenuBtn" aria-label="Toggle Navigation Menu" class="lg:hidden w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center text-crispWhite hover:bg-white/5 transition active:scale-90">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
 
@@ -189,19 +132,19 @@
   <!-- ========================================================= -->
   <!-- MOBILE NAVIGATION DRAWER                                  -->
   <!-- ========================================================= -->
-  <div id="mobileMenu" class="hidden fixed top-[81px] left-0 right-0 z-50 bg-white border-b border-border shadow-card">
-    <div class="p-6 flex flex-col gap-4 text-sm">
-      <a href="#how-it-works" class="mobile-link">How It Works</a>
-      <a href="#brands" class="mobile-link">For Brands</a>
-      <a href="#creators" class="mobile-link">For Creators</a>
-      <a href="#network" class="mobile-link">Creator Network</a>
-      <a href="#why-shivarch" class="mobile-link">Why Shivarch</a>
-      <hr class="border-border">
-      <button class="openBrandModalBtn bg-brand-700 text-white py-3 rounded-xl text-xs font-semibold">
-        Join as Brand
+  <div id="mobileMenu" class="hidden fixed top-[81px] left-0 right-0 z-50 bg-[#282D33]/95 backdrop-blur-2xl border-b border-white/10 shadow-card transform transition-all duration-300">
+    <div class="p-6 flex flex-col gap-4 text-sm font-medium">
+      <a href="#how-it-works" class="mobile-link text-muted hover:text-brand-500 transition">How It Works</a>
+      <a href="#brands" class="mobile-link text-muted hover:text-brand-500 transition">Brands</a>
+      <a href="#creators" class="mobile-link text-muted hover:text-brand-500 transition">Creators</a>
+      <a href="#network" class="mobile-link text-muted hover:text-brand-500 transition">Creator Network</a>
+      <a href="#why-shivarch" class="mobile-link text-muted hover:text-brand-500 transition">Why shivarch.</a>
+      <hr class="border-white/10 my-2">
+      <button class="openBrandModalBtn bg-brand-500 text-white py-3 rounded-xl text-xs font-semibold uppercase tracking-wider shadow-sm hover:bg-brand-600 transition">
+        Join as a Brand
       </button>
-      <button class="openCreatorModalBtn border border-brand-700 text-brand-700 py-3 rounded-xl text-xs font-semibold">
-        Join as Creator
+      <button class="openCreatorModalBtn border border-brand-500 text-brand-500 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider hover:bg-white/5 transition">
+        Join as a Creator
       </button>
     </div>
   </div>
@@ -209,56 +152,41 @@
   <!-- ========================================================= -->
   <!-- HERO SECTION                                              -->
   <!-- ========================================================= -->
-  <section class="relative overflow-hidden">
-    <div class="hero-glow -top-40 -left-40"></div>
-    <div class="hero-glow top-40 -right-40"></div>
+  <section class="relative overflow-hidden hero-section">
+    <!-- Floating background decorative blobs -->
+    <div class="absolute top-1/4 left-10 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl animate-float-slow pointer-events-none"></div>
+    <div class="absolute bottom-10 right-10 w-96 h-96 bg-tangerine/10 rounded-full blur-3xl animate-float-delayed pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-5 lg:px-10 py-24 lg:py-32 relative">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10 py-24 lg:py-36 relative z-10">
       <div class="max-w-4xl mx-auto text-center">
 
         <!-- Badge -->
-        <div data-aos="fade-down" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold">
-          <i data-lucide="sparkles" class="w-4 h-4"></i>
-          Creator × Brand Partnerships
+        <div data-aos="fade-down" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-brand-400 text-xs font-semibold shadow-xs hover:scale-105 transition duration-300 cursor-default backdrop-blur-md">
+          <i data-lucide="sparkles" class="w-4 h-4 animate-spin-slow"></i>
+          Data-Driven Matching · Vetted Creators · Campaign Support
         </div>
 
         <!-- Headline -->
-        <h1 data-aos="fade-up" data-aos-delay="100" class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mt-7">
-          The right creator.
+        <h1 data-aos="fade-up" data-aos-delay="100" class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] mt-7 text-crispWhite">
+          The smarter way to connect
           <br>
-          <span class="gradient-text">The right brand.</span>
+          <span class="bg-gradient-to-r from-brand-500 via-tangerine to-brand-400 bg-clip-text text-transparent animate-gradient-shift">brands with creators.</span>
         </h1>
 
         <!-- Subheadline -->
         <p data-aos="fade-up" data-aos-delay="200" class="max-w-2xl mx-auto mt-7 text-base sm:text-lg text-muted leading-relaxed">
-          Shivarch helps brands discover relevant creators and helps creators discover meaningful brand partnerships — without the usual friction.
+          shivarch. helps brands discover the right creators, build high-fit partnerships, and execute campaigns without the complexity of traditional influencer marketing.
         </p>
 
         <!-- CTA Action Buttons -->
-        <div data-aos="fade-up" data-aos-delay="300" class="flex flex-col sm:flex-row justify-center gap-3 mt-9">
-          <button class="openBrandModalBtn px-7 py-4 rounded-full bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold flex items-center justify-center gap-2 transition hover:-translate-y-0.5 shadow-lg shadow-brand-700/20">
-            I'm a Brand
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        <div data-aos="fade-up" data-aos-delay="300" class="flex flex-col sm:flex-row justify-center gap-4 mt-9">
+          <button class="openBrandModalBtn px-7 py-4 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-1 shadow-lg shadow-brand-500/25 hover:shadow-glow group">
+            <span>Find Creators</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition duration-300"></i>
           </button>
-          <button class="openCreatorModalBtn px-7 py-4 rounded-full bg-white border border-border hover:border-brand-300 text-ink text-sm font-semibold flex items-center justify-center gap-2 transition hover:-translate-y-0.5">
-            I'm a Creator
+          <button class="openCreatorModalBtn px-7 py-4 rounded-full bg-white/10 border border-white/20 hover:border-brand-400 text-crispWhite text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:bg-white/15 backdrop-blur-md">
+            Join as a Creator
           </button>
-        </div>
-
-        <!-- Highlights / Features -->
-        <div data-aos="fade-up" data-aos-delay="400" class="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-4 text-xs text-muted font-medium">
-          <span class="flex items-center gap-2">
-            <i data-lucide="check-circle" class="w-4 h-4 text-brand-700"></i>
-            Curated Creator Matching
-          </span>
-          <span class="flex items-center gap-2">
-            <i data-lucide="check-circle" class="w-4 h-4 text-brand-700"></i>
-            Multi-Niche Network
-          </span>
-          <span class="flex items-center gap-2">
-            <i data-lucide="check-circle" class="w-4 h-4 text-brand-700"></i>
-            Campaign Support
-          </span>
         </div>
 
       </div>
@@ -268,57 +196,55 @@
   <!-- ========================================================= -->
   <!-- HOW IT WORKS SECTION                                      -->
   <!-- ========================================================= -->
-  <section id="how-it-works" class="py-24 bg-white border-y border-border">
+  <section id="how-it-works" class="py-24 border-y border-white/10 relative overflow-hidden backdrop-blur-xl bg-white/[0.02]">
     <div class="max-w-7xl mx-auto px-5 lg:px-10">
 
       <div class="text-center max-w-2xl mx-auto" data-aos="fade-up">
-        <span class="text-xs uppercase tracking-widest text-brand-700 font-semibold">
-          Simple Process
-        </span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">
-          How Shivarch Works
+        <span class="section-label">How It Works</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3 text-crispWhite">
+          From campaign brief to creator partnership
         </h2>
-        <p class="text-muted text-sm mt-4 leading-relaxed">
-          We simplify the journey from discovering the right creator to building a successful collaboration.
+        <p class="section-description text-sm mt-4 leading-relaxed">
+          A streamlined system designed to make creator discovery faster, more relevant, and easier to execute.
         </p>
       </div>
 
       <!-- Steps Grid -->
-      <div class="grid md:grid-cols-3 gap-6 mt-14">
+      <div class="grid md:grid-cols-3 gap-8 mt-14">
 
         <!-- Step 1 -->
-        <div data-aos="fade-up" class="p-7 rounded-3xl bg-background border border-border hover:shadow-soft transition">
-          <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center">
+        <div data-aos="fade-up" class="p-8 rounded-3xl glass-card border border-white/10 hover:border-brand-500/50 hover:shadow-soft transition-all duration-300 group hover:-translate-y-2">
+          <div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-all duration-300 group-hover:rotate-6">
             <i data-lucide="search" class="w-5 h-5"></i>
           </div>
-          <div class="text-xs text-brand-700 font-bold mt-7">01</div>
-          <h3 class="font-display font-bold text-xl mt-2">Understand</h3>
+          <div class="text-xs text-brand-400 font-bold tracking-wider mt-7">01 — Define</div>
+          <h3 class="font-display font-bold text-xl mt-2 text-crispWhite">Tell us what you need.</h3>
           <p class="text-sm text-muted mt-3 leading-relaxed">
-            We understand your niche, audience, campaign objective, budget and requirements.
+            Share your campaign goals, niche, target audience, deliverables, timeline, and budget.
           </p>
         </div>
 
         <!-- Step 2 -->
-        <div data-aos="fade-up" data-aos-delay="100" class="p-7 rounded-3xl bg-background border border-border hover:shadow-soft transition">
-          <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center">
+        <div data-aos="fade-up" data-aos-delay="100" class="p-8 rounded-3xl glass-card border border-white/10 hover:border-brand-500/50 hover:shadow-soft transition-all duration-300 group hover:-translate-y-2">
+          <div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-all duration-300 group-hover:rotate-6">
             <i data-lucide="users" class="w-5 h-5"></i>
           </div>
-          <div class="text-xs text-brand-700 font-bold mt-7">02</div>
-          <h3 class="font-display font-bold text-xl mt-2">Match</h3>
+          <div class="text-xs text-brand-400 font-bold tracking-wider mt-7">02 — Match</div>
+          <h3 class="font-display font-bold text-xl mt-2 text-crispWhite">Meet creators who actually fit.</h3>
           <p class="text-sm text-muted mt-3 leading-relaxed">
-            We identify creators whose content, audience and positioning fit your requirements.
+            We identify creators based on niche, audience relevance, engagement, content quality, and campaign requirements—not follower count alone.
           </p>
         </div>
 
         <!-- Step 3 -->
-        <div data-aos="fade-up" data-aos-delay="200" class="p-7 rounded-3xl bg-background border border-border hover:shadow-soft transition">
-          <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center">
+        <div data-aos="fade-up" data-aos-delay="200" class="p-8 rounded-3xl glass-card border border-white/10 hover:border-brand-500/50 hover:shadow-soft transition-all duration-300 group hover:-translate-y-2">
+          <div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-all duration-300 group-hover:rotate-6">
             <i data-lucide="handshake" class="w-5 h-5"></i>
           </div>
-          <div class="text-xs text-brand-700 font-bold mt-7">03</div>
-          <h3 class="font-display font-bold text-xl mt-2">Connect</h3>
+          <div class="text-xs text-brand-400 font-bold tracking-wider mt-7">03 — Launch</div>
+          <h3 class="font-display font-bold text-xl mt-2 text-crispWhite">Turn the right match into a campaign.</h3>
           <p class="text-sm text-muted mt-3 leading-relaxed">
-            We help coordinate the collaboration so both sides can focus on creating value.
+            We help coordinate introductions, communication, deliverables, and execution so brands and creators can focus on creating great work.
           </p>
         </div>
 
@@ -335,84 +261,100 @@
 
         <!-- Left Column: Value Proposition -->
         <div data-aos="fade-right">
-          <span class="text-xs uppercase tracking-widest text-brand-700 font-semibold">
-            For Brands
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">
-            Stop searching.
-            <br>
-            Start matching.
+          <span class="section-label">For Brands</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3 text-crispWhite">
+            Stop searching. Start matching.
           </h2>
-          <p class="text-muted mt-5 leading-relaxed">
-            Finding suitable creators shouldn't require hours of searching, checking profiles, negotiating and following up.
+          <p class="section-description mt-5 leading-relaxed">
+            Finding the right creator shouldn't mean scrolling through thousands of profiles, sending endless messages, and managing spreadsheets. shivarch. brings the discovery process into one streamlined ecosystem.
           </p>
 
-          <div class="space-y-5 mt-8">
-            <div class="flex gap-4">
-              <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+          <div class="space-y-6 mt-8">
+            <div class="flex gap-4 group transition duration-300 hover:translate-x-1">
+              <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-brand-400 flex items-center justify-center shrink-0 group-hover:bg-brand-500 group-hover:text-white transition duration-300">
                 <i data-lucide="target" class="w-4 h-4"></i>
               </div>
               <div>
-                <h4 class="font-semibold">Relevant Creator Matching</h4>
-                <p class="text-sm text-muted mt-1">Find creators aligned with your niche and audience.</p>
+                <h4 class="font-semibold text-crispWhite">Relevant by Design</h4>
+                <p class="text-sm text-muted mt-0.5">Discover creators whose niche, audience, content, and engagement align with your campaign.</p>
               </div>
             </div>
 
-            <div class="flex gap-4">
-              <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+            <div class="flex gap-4 group transition duration-300 hover:translate-x-1">
+              <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-brand-400 flex items-center justify-center shrink-0 group-hover:bg-brand-500 group-hover:text-white transition duration-300">
                 <i data-lucide="clock" class="w-4 h-4"></i>
               </div>
               <div>
-                <h4 class="font-semibold">Save Time</h4>
-                <p class="text-sm text-muted mt-1">Reduce the manual work involved in creator discovery.</p>
+                <h4 class="font-semibold text-crispWhite">Faster Creator Discovery</h4>
+                <p class="text-sm text-muted mt-0.5">Go from campaign requirements to a qualified shortlist without weeks of manual research.</p>
               </div>
             </div>
 
-            <div class="flex gap-4">
-              <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+            <div class="flex gap-4 group transition duration-300 hover:translate-x-1">
+              <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-brand-400 flex items-center justify-center shrink-0 group-hover:bg-brand-500 group-hover:text-white transition duration-300">
                 <i data-lucide="shield-check" class="w-4 h-4"></i>
               </div>
               <div>
-                <h4 class="font-semibold">Managed Collaboration</h4>
-                <p class="text-sm text-muted mt-1">Get support throughout the collaboration process.</p>
+                <h4 class="font-semibold text-crispWhite">Vetted Talent</h4>
+                <p class="text-sm text-muted mt-0.5">Explore creator profiles built around meaningful performance signals—not vanity metrics alone.</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 group transition duration-300 hover:translate-x-1">
+              <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-brand-400 flex items-center justify-center shrink-0 group-hover:bg-brand-500 group-hover:text-white transition duration-300">
+                <i data-lucide="briefcase-business" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-crispWhite">Campaign-Ready</h4>
+                <p class="text-sm text-muted mt-0.5">Keep briefs, communication, creator selection, and campaign execution organized in one workflow.</p>
               </div>
             </div>
           </div>
 
-          <button class="openBrandModalBtn mt-9 px-7 py-3.5 rounded-full bg-brand-700 text-white text-sm font-semibold hover:bg-brand-800 transition">
-            Find Creators
+          <button class="openBrandModalBtn mt-9 px-7 py-3.5 rounded-full bg-brand-500 text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-600 transition-all duration-300 shadow-md shadow-brand-500/20 hover:shadow-glow transform hover:-translate-y-0.5">
+            Find the Right Creators →
           </button>
         </div>
 
         <!-- Right Column: Visual Card -->
-        <div data-aos="fade-left" class="bg-ink rounded-[2rem] p-8 sm:p-10 text-white">
-          <div class="flex justify-between items-start">
+        <div data-aos="fade-left" class="glass-card rounded-[2.5rem] p-8 sm:p-12 text-crispWhite shadow-card relative overflow-hidden group border border-white/10">
+          <div class="absolute -right-10 -bottom-10 w-60 h-60 bg-brand-500/20 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition duration-700"></div>
+          
+          <div class="flex justify-between items-start relative z-10">
             <div>
-              <span class="text-xs text-brand-400 uppercase tracking-widest">Brand Workflow</span>
-              <h3 class="font-display text-2xl font-bold mt-2">
-                One brief.
-                <br>
-                Better matches.
+              <span class="text-xs text-tangerine uppercase tracking-widest font-semibold">The shivarch. Matching System</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold mt-2 text-crispWhite">
+                One brief. Better matches.
               </h3>
             </div>
-            <div class="w-11 h-11 bg-white/10 rounded-xl flex items-center justify-center">
-              <i data-lucide="briefcase-business" class="w-5 h-5"></i>
+            <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center shrink-0 backdrop-blur-md">
+              <i data-lucide="sparkles" class="w-6 h-6 text-tangerine animate-pulse"></i>
             </div>
           </div>
 
-          <div class="mt-10 space-y-5">
-            <div class="flex gap-4 items-center">
-              <span class="w-8 h-8 rounded-full bg-brand-700 flex items-center justify-center text-xs font-bold">1</span>
-              <span class="text-sm text-white/80">Submit campaign requirements</span>
+          <p class="text-sm text-muted mt-3 relative z-10">Tell us what your campaign needs. We take care of the discovery layer.</p>
+
+          <div class="mt-8 space-y-4 relative z-10">
+            <div class="flex gap-4 items-center bg-white/5 p-4 rounded-2xl border border-white/10 hover:border-tangerine/50 transition duration-300 backdrop-blur-md">
+              <span class="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-xs font-bold shrink-0">01</span>
+              <span class="text-sm text-white/90">Submit your campaign brief.</span>
             </div>
-            <div class="flex gap-4 items-center">
-              <span class="w-8 h-8 rounded-full bg-brand-700 flex items-center justify-center text-xs font-bold">2</span>
-              <span class="text-sm text-white/80">Receive relevant creator options</span>
+            <div class="flex gap-4 items-center bg-white/5 p-4 rounded-2xl border border-white/10 hover:border-tangerine/50 transition duration-300 backdrop-blur-md">
+              <span class="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-xs font-bold shrink-0">02</span>
+              <span class="text-sm text-white/90">We identify relevant creators.</span>
             </div>
-            <div class="flex gap-4 items-center">
-              <span class="w-8 h-8 rounded-full bg-brand-700 flex items-center justify-center text-xs font-bold">3</span>
-              <span class="text-sm text-white/80">Connect and coordinate</span>
+            <div class="flex gap-4 items-center bg-white/5 p-4 rounded-2xl border border-white/10 hover:border-tangerine/50 transition duration-300 backdrop-blur-md">
+              <span class="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-xs font-bold shrink-0">03</span>
+              <span class="text-sm text-white/90">Review a curated shortlist.</span>
             </div>
+            <div class="flex gap-4 items-center bg-white/5 p-4 rounded-2xl border border-white/10 hover:border-tangerine/50 transition duration-300 backdrop-blur-md">
+              <span class="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-xs font-bold shrink-0">04</span>
+              <span class="text-sm text-white/90">Connect and launch your collaboration.</span>
+            </div>
+          </div>
+          
+          <div class="mt-6 text-center text-xs font-semibold text-tangerine uppercase tracking-wider relative z-10">
+            Less searching. More relevant partnerships.
           </div>
         </div>
 
@@ -423,229 +365,239 @@
   <!-- ========================================================= -->
   <!-- CREATOR NETWORK SECTION                                   -->
   <!-- ========================================================= -->
-  <section id="network" class="py-24 bg-white border-y border-border">
+  <section id="network" class="py-24 border-y border-white/10 backdrop-blur-xl bg-white/[0.02]">
     <div class="max-w-7xl mx-auto px-5 lg:px-10">
 
       <div class="text-center max-w-2xl mx-auto" data-aos="fade-up">
-        <span class="text-xs uppercase tracking-widest text-brand-700 font-semibold">
-          Creator Network
-        </span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">
-          Creators across multiple niches
+        <span class="section-label">Creator Network</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3 text-crispWhite">
+          Discover creators worth collaborating with
         </h2>
-        <p class="text-sm text-muted mt-4">
-          A growing network of creators across categories relevant to modern brands.
+        <p class="section-description text-sm mt-4">
+          From emerging micro-creators to established digital voices, shivarch. brings together talent across high-growth categories.
         </p>
       </div>
 
       <!-- Category Filter Pills -->
       <div class="mt-10 flex flex-wrap justify-center gap-2">
-        <button class="niche-btn active px-5 py-2.5 rounded-full bg-brand-700 text-white text-xs font-semibold" data-niche="all">
-          All
+        <button class="niche-btn active px-5 py-2.5 rounded-full bg-brand-500 text-white text-xs font-semibold transition-all duration-300 hover:scale-105 active:scale-95 shadow-sm" data-niche="all">
+          All Niches
         </button>
-        <button class="niche-btn px-5 py-2.5 rounded-full bg-background border border-border text-muted text-xs font-semibold" data-niche="skincare">
+        <button class="niche-btn px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-muted text-xs font-semibold transition-all duration-300 hover:scale-105 active:scale-95 hover:border-brand-400 backdrop-blur-md" data-niche="skincare">
           Skincare
         </button>
-        <button class="niche-btn px-5 py-2.5 rounded-full bg-background border border-border text-muted text-xs font-semibold" data-niche="aitech">
+        <button class="niche-btn px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-muted text-xs font-semibold transition-all duration-300 hover:scale-105 active:scale-95 hover:border-brand-400 backdrop-blur-md" data-niche="aitech">
           AI & Tech
         </button>
-        <button class="niche-btn px-5 py-2.5 rounded-full bg-background border border-border text-muted text-xs font-semibold" data-niche="study">
-          Study
+        <button class="niche-btn px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-muted text-xs font-semibold transition-all duration-300 hover:scale-105 active:scale-95 hover:border-brand-400 backdrop-blur-md" data-niche="education">
+          Education
         </button>
-        <button class="niche-btn px-5 py-2.5 rounded-full bg-background border border-border text-muted text-xs font-semibold" data-niche="motivation">
+        <button class="niche-btn px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-muted text-xs font-semibold transition-all duration-300 hover:scale-105 active:scale-95 hover:border-brand-400 backdrop-blur-md" data-niche="motivation">
           Motivation
         </button>
-        <button class="niche-btn px-5 py-2.5 rounded-full bg-background border border-border text-muted text-xs font-semibold" data-niche="lifestyle">
+        <button class="niche-btn px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-muted text-xs font-semibold transition-all duration-300 hover:scale-105 active:scale-95 hover:border-brand-400 backdrop-blur-md" data-niche="lifestyle">
           Lifestyle
         </button>
       </div>
 
       <!-- Creator Profiles Grid -->
-      <div id="creatorGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+      <div id="creatorGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
 
-        <!-- Profile 1 -->
-        <div class="creator-card p-6 rounded-3xl bg-background border border-border hover:shadow-soft transition" data-niche="skincare" data-followers="28">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-brand-700 text-white flex items-center justify-center font-bold">
-              ML
+        <!-- Profile 1: Maya Lin -->
+        <div class="creator-card p-7 rounded-3xl glass-card border border-white/10 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group hover:-translate-y-2" data-niche="skincare" data-aos="fade-up">
+          <div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-full bg-brand-500 text-white flex items-center justify-center font-bold shadow-inner group-hover:scale-110 transition duration-300">
+                ML
+              </div>
+              <div>
+                <h3 class="font-semibold text-crispWhite group-hover:text-brand-400 transition">Maya Lin</h3>
+                <p class="text-xs text-brand-400 username-blur font-medium">@maya_lin_skincare</p>
+              </div>
             </div>
-            <div>
-              <h3 class="font-semibold">Maya Lin</h3>
-              <p class="text-xs text-brand-700 username-blur">@skinby_maya</p>
+
+            <div class="grid grid-cols-2 gap-3 mt-6">
+              <div class="bg-white/5 rounded-2xl border border-white/10 p-3.5 shadow-2xs group-hover:border-white/20 transition backdrop-blur-md">
+                <p class="text-[10px] uppercase font-bold text-muted tracking-wider">Followers</p>
+                <strong class="text-sm text-crispWhite mt-0.5 block">28.4K</strong>
+              </div>
+              <div class="bg-white/5 rounded-2xl border border-white/10 p-3.5 shadow-2xs group-hover:border-white/20 transition backdrop-blur-md">
+                <p class="text-[10px] uppercase font-bold text-muted tracking-wider">Engagement</p>
+                <strong class="text-sm text-green-400 mt-0.5 block">4.2%</strong>
+              </div>
             </div>
+
+            <p class="text-xs text-brand-400 font-bold mt-6 uppercase tracking-wider">Skincare</p>
+            <p class="text-sm text-muted mt-1.5">Beauty routines, cosmetic chemistry, and accessible wellness education.</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 mt-6">
-            <div class="bg-white rounded-xl border border-border p-3">
-              <p class="text-[10px] uppercase text-muted">Followers</p>
-              <strong class="text-sm">28.4K</strong>
-            </div>
-            <div class="bg-white rounded-xl border border-border p-3">
-              <p class="text-[10px] uppercase text-muted">Engagement</p>
-              <strong class="text-sm">4.2%</strong>
-            </div>
-          </div>
-
-          <p class="text-xs text-brand-700 font-semibold mt-5 uppercase tracking-wider">Skincare</p>
-          <p class="text-sm text-muted mt-2">Beauty routines, skincare education and wellness.</p>
-
-          <button class="openBrandModalBtn w-full mt-6 py-3 rounded-xl border border-border bg-white text-xs font-semibold hover:bg-brand-700 hover:text-white transition">
-            Request Creator
+          <button class="openBrandModalBtn w-full mt-7 py-3 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-crispWhite hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all duration-300 shadow-2xs backdrop-blur-md">
+            View Creator →
           </button>
         </div>
 
-        <!-- Profile 2 -->
-        <div class="creator-card p-6 rounded-3xl bg-background border border-border hover:shadow-soft transition" data-niche="aitech" data-followers="85">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-ink text-white flex items-center justify-center font-bold">
-              RV
+        <!-- Profile 2: Rohan Verma -->
+        <div class="creator-card p-7 rounded-3xl glass-card border border-white/10 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group hover:-translate-y-2" data-niche="aitech" data-aos="fade-up" data-aos-delay="100">
+          <div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-full bg-white/10 text-crispWhite flex items-center justify-center font-bold shadow-inner group-hover:scale-110 transition duration-300 border border-white/10">
+                RV
+              </div>
+              <div>
+                <h3 class="font-semibold text-crispWhite group-hover:text-brand-400 transition">Rohan Verma</h3>
+                <p class="text-xs text-brand-400 username-blur font-medium">@rohan_aitech</p>
+              </div>
             </div>
-            <div>
-              <h3 class="font-semibold">Rohan Verma</h3>
-              <p class="text-xs text-brand-700 username-blur">@future_ai_pulse</p>
+
+            <div class="grid grid-cols-2 gap-3 mt-6">
+              <div class="bg-white/5 rounded-2xl border border-white/10 p-3.5 shadow-2xs group-hover:border-white/20 transition backdrop-blur-md">
+                <p class="text-[10px] uppercase font-bold text-muted tracking-wider">Followers</p>
+                <strong class="text-sm text-crispWhite mt-0.5 block">85K</strong>
+              </div>
+              <div class="bg-white/5 rounded-2xl border border-white/10 p-3.5 shadow-2xs group-hover:border-white/20 transition backdrop-blur-md">
+                <p class="text-[10px] uppercase font-bold text-muted tracking-wider">Engagement</p>
+                <strong class="text-sm text-green-400 mt-0.5 block">4.8%</strong>
+              </div>
             </div>
+
+            <p class="text-xs text-brand-400 font-bold mt-6 uppercase tracking-wider">AI & Tech</p>
+            <p class="text-sm text-muted mt-1.5">AI tools, software, SaaS, and emerging technology.</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 mt-6">
-            <div class="bg-white rounded-xl border border-border p-3">
-              <p class="text-[10px] uppercase text-muted">Followers</p>
-              <strong class="text-sm">85K</strong>
-            </div>
-            <div class="bg-white rounded-xl border border-border p-3">
-              <p class="text-[10px] uppercase text-muted">Engagement</p>
-              <strong class="text-sm">4.8%</strong>
-            </div>
-          </div>
-
-          <p class="text-xs text-brand-700 font-semibold mt-5 uppercase tracking-wider">AI & Tech</p>
-          <p class="text-sm text-muted mt-2">AI tools, software, SaaS and technology.</p>
-
-          <button class="openBrandModalBtn w-full mt-6 py-3 rounded-xl border border-border bg-white text-xs font-semibold hover:bg-brand-700 hover:text-white transition">
-            Request Creator
+          <button class="openBrandModalBtn w-full mt-7 py-3 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-crispWhite hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all duration-300 shadow-2xs backdrop-blur-md">
+            View Creator →
           </button>
         </div>
 
-        <!-- Profile 3 -->
-        <div class="creator-card p-6 rounded-3xl bg-background border border-border hover:shadow-soft transition" data-niche="study" data-followers="62">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-brand-900 text-white flex items-center justify-center font-bold">
-              AK
+        <!-- Profile 3: Aditya Kulkarni -->
+        <div class="creator-card p-7 rounded-3xl glass-card border border-white/10 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group hover:-translate-y-2" data-niche="education" data-aos="fade-up" data-aos-delay="200">
+          <div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-full bg-white/10 text-crispWhite flex items-center justify-center font-bold shadow-inner group-hover:scale-110 transition duration-300 border border-white/10">
+                AK
+              </div>
+              <div>
+                <h3 class="font-semibold text-crispWhite group-hover:text-brand-400 transition">Aditya Kulkarni</h3>
+                <p class="text-xs text-brand-400 username-blur font-medium">@aditya_education</p>
+              </div>
             </div>
-            <div>
-              <h3 class="font-semibold">Aditya Kulkarni</h3>
-              <p class="text-xs text-brand-700 username-blur">@studysphere_in</p>
+
+            <div class="grid grid-cols-2 gap-3 mt-6">
+              <div class="bg-white/5 rounded-2xl border border-white/10 p-3.5 shadow-2xs group-hover:border-white/20 transition backdrop-blur-md">
+                <p class="text-[10px] uppercase font-bold text-muted tracking-wider">Followers</p>
+                <strong class="text-sm text-crispWhite mt-0.5 block">62.3K</strong>
+              </div>
+              <div class="bg-white/5 rounded-2xl border border-white/10 p-3.5 shadow-2xs group-hover:border-white/20 transition backdrop-blur-md">
+                <p class="text-[10px] uppercase font-bold text-muted tracking-wider">Engagement</p>
+                <strong class="text-sm text-green-400 mt-0.5 block">5.2%</strong>
+              </div>
             </div>
+
+            <p class="text-xs text-brand-400 font-bold mt-6 uppercase tracking-wider">Education</p>
+            <p class="text-sm text-muted mt-1.5">Student productivity, academic frameworks, and learning technology.</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 mt-6">
-            <div class="bg-white rounded-xl border border-border p-3">
-              <p class="text-[10px] uppercase text-muted">Followers</p>
-              <strong class="text-sm">62.3K</strong>
-            </div>
-            <div class="bg-white rounded-xl border border-border p-3">
-              <p class="text-[10px] uppercase text-muted">Engagement</p>
-              <strong class="text-sm">5.2%</strong>
-            </div>
-          </div>
-
-          <p class="text-xs text-brand-700 font-semibold mt-5 uppercase tracking-wider">Study</p>
-          <p class="text-sm text-muted mt-2">Education, productivity and student content.</p>
-
-          <button class="openBrandModalBtn w-full mt-6 py-3 rounded-xl border border-border bg-white text-xs font-semibold hover:bg-brand-700 hover:text-white transition">
-            Request Creator
+          <button class="openBrandModalBtn w-full mt-7 py-3 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-crispWhite hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all duration-300 shadow-2xs backdrop-blur-md">
+            View Creator →
           </button>
         </div>
 
-        <!-- Profile 4 -->
-        <div class="creator-card p-6 rounded-3xl bg-background border border-border hover:shadow-soft transition" data-niche="motivation" data-followers="115">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-brand-800 text-white flex items-center justify-center font-bold">
-              KS
+        <!-- Profile 4: Karan Singhania -->
+        <div class="creator-card p-7 rounded-3xl glass-card border border-white/10 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group hover:-translate-y-2" data-niche="motivation" data-aos="fade-up" data-aos-delay="300">
+          <div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-full bg-white/10 text-crispWhite flex items-center justify-center font-bold shadow-inner group-hover:scale-110 transition duration-300 border border-white/10">
+                KS
+              </div>
+              <div>
+                <h3 class="font-semibold text-crispWhite group-hover:text-brand-400 transition">Karan Singhania</h3>
+                <p class="text-xs text-brand-400 username-blur font-medium">@karan_motivation</p>
+              </div>
             </div>
-            <div>
-              <h3 class="font-semibold">Karan Singhania</h3>
-              <p class="text-xs text-brand-700 username-blur">@mindset_architect</p>
+
+            <div class="grid grid-cols-2 gap-3 mt-6">
+              <div class="bg-white/5 rounded-2xl border border-white/10 p-3.5 shadow-2xs group-hover:border-white/20 transition backdrop-blur-md">
+                <p class="text-[10px] uppercase font-bold text-muted tracking-wider">Followers</p>
+                <strong class="text-sm text-crispWhite mt-0.5 block">115K</strong>
+              </div>
+              <div class="bg-white/5 rounded-2xl border border-white/10 p-3.5 shadow-2xs group-hover:border-white/20 transition backdrop-blur-md">
+                <p class="text-[10px] uppercase font-bold text-muted tracking-wider">Engagement</p>
+                <strong class="text-sm text-green-400 mt-0.5 block">3.9%</strong>
+              </div>
             </div>
+
+            <p class="text-xs text-brand-400 font-bold mt-6 uppercase tracking-wider">Motivation</p>
+            <p class="text-sm text-muted mt-1.5">Performance, discipline, personal growth, and leadership.</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 mt-6">
-            <div class="bg-white rounded-xl border border-border p-3">
-              <p class="text-[10px] uppercase text-muted">Followers</p>
-              <strong class="text-sm">115K</strong>
-            </div>
-            <div class="bg-white rounded-xl border border-border p-3">
-              <p class="text-[10px] uppercase text-muted">Engagement</p>
-              <strong class="text-sm">3.9%</strong>
-            </div>
-          </div>
-
-          <p class="text-xs text-brand-700 font-semibold mt-5 uppercase tracking-wider">Motivation</p>
-          <p class="text-sm text-muted mt-2">Mindset, discipline and personal development.</p>
-
-          <button class="openBrandModalBtn w-full mt-6 py-3 rounded-xl border border-border bg-white text-xs font-semibold hover:bg-brand-700 hover:text-white transition">
-            Request Creator
+          <button class="openBrandModalBtn w-full mt-7 py-3 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-crispWhite hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all duration-300 shadow-2xs backdrop-blur-md">
+            View Creator →
           </button>
         </div>
 
-        <!-- Profile 5 -->
-        <div class="creator-card p-6 rounded-3xl bg-background border border-border hover:shadow-soft transition" data-niche="lifestyle" data-followers="45">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold">
-              TP
+        <!-- Profile 5: Tanvi Pillai -->
+        <div class="creator-card p-7 rounded-3xl glass-card border border-white/10 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group hover:-translate-y-2" data-niche="lifestyle" data-aos="fade-up" data-aos-delay="400">
+          <div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-full bg-brand-500 text-white flex items-center justify-center font-bold shadow-inner group-hover:scale-110 transition duration-300">
+                TP
+              </div>
+              <div>
+                <h3 class="font-semibold text-crispWhite group-hover:text-brand-400 transition">Tanvi Pillai</h3>
+                <p class="text-xs text-brand-400 username-blur font-medium">@tanvi_lifestyle</p>
+              </div>
             </div>
-            <div>
-              <h3 class="font-semibold">Tanvi Pillai</h3>
-              <p class="text-xs text-brand-700 username-blur">@tanvi_lifestyle</p>
+
+            <div class="grid grid-cols-2 gap-3 mt-6">
+              <div class="bg-white/5 rounded-2xl border border-white/10 p-3.5 shadow-2xs group-hover:border-white/20 transition backdrop-blur-md">
+                <p class="text-[10px] uppercase font-bold text-muted tracking-wider">Followers</p>
+                <strong class="text-sm text-crispWhite mt-0.5 block">45K</strong>
+              </div>
+              <div class="bg-white/5 rounded-2xl border border-white/10 p-3.5 shadow-2xs group-hover:border-white/20 transition backdrop-blur-md">
+                <p class="text-[10px] uppercase font-bold text-muted tracking-wider">Engagement</p>
+                <strong class="text-sm text-green-400 mt-0.5 block">4.6%</strong>
+              </div>
             </div>
+
+            <p class="text-xs text-brand-400 font-bold mt-6 uppercase tracking-wider">Lifestyle</p>
+            <p class="text-sm text-muted mt-1.5">Wellness, aesthetic living, and modern consumer brands.</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 mt-6">
-            <div class="bg-white rounded-xl border border-border p-3">
-              <p class="text-[10px] uppercase text-muted">Followers</p>
-              <strong class="text-sm">45K</strong>
-            </div>
-            <div class="bg-white rounded-xl border border-border p-3">
-              <p class="text-[10px] uppercase text-muted">Engagement</p>
-              <strong class="text-sm">4.6%</strong>
-            </div>
-          </div>
-
-          <p class="text-xs text-brand-700 font-semibold mt-5 uppercase tracking-wider">Lifestyle</p>
-          <p class="text-sm text-muted mt-2">Wellness, fitness and everyday lifestyle.</p>
-
-          <button class="openBrandModalBtn w-full mt-6 py-3 rounded-xl border border-border bg-white text-xs font-semibold hover:bg-brand-700 hover:text-white transition">
-            Request Creator
+          <button class="openBrandModalBtn w-full mt-7 py-3 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-crispWhite hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all duration-300 shadow-2xs backdrop-blur-md">
+            View Creator →
           </button>
         </div>
 
-        <!-- Profile 6 -->
-        <div class="creator-card p-6 rounded-3xl bg-background border border-border hover:shadow-soft transition" data-niche="aitech" data-followers="92">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-brand-900 text-white flex items-center justify-center font-bold">
-              NS
+        <!-- Profile 6: Nikhil Sundaram -->
+        <div class="creator-card p-7 rounded-3xl glass-card border border-white/10 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group hover:-translate-y-2" data-niche="aitech" data-aos="fade-up" data-aos-delay="500">
+          <div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-full bg-white/10 text-crispWhite flex items-center justify-center font-bold shadow-inner group-hover:scale-110 transition duration-300 border border-white/10">
+                NS
+              </div>
+              <div>
+                <h3 class="font-semibold text-crispWhite group-hover:text-brand-400 transition">Nikhil Sundaram</h3>
+                <p class="text-xs text-brand-400 username-blur font-medium">@nikhil_aitech</p>
+              </div>
             </div>
-            <div>
-              <h3 class="font-semibold">Nikhil Sundaram</h3>
-              <p class="text-xs text-brand-700 username-blur">@codewithnikhil_ai</p>
+
+            <div class="grid grid-cols-2 gap-3 mt-6">
+              <div class="bg-white/5 rounded-2xl border border-white/10 p-3.5 shadow-2xs group-hover:border-white/20 transition backdrop-blur-md">
+                <p class="text-[10px] uppercase font-bold text-muted tracking-wider">Followers</p>
+                <strong class="text-sm text-crispWhite mt-0.5 block">92K</strong>
+              </div>
+              <div class="bg-white/5 rounded-2xl border border-white/10 p-3.5 shadow-2xs group-hover:border-white/20 transition backdrop-blur-md">
+                <p class="text-[10px] uppercase font-bold text-muted tracking-wider">Engagement</p>
+                <strong class="text-sm text-green-400 mt-0.5 block">5.4%</strong>
+              </div>
             </div>
+
+            <p class="text-xs text-brand-400 font-bold mt-6 uppercase tracking-wider">AI & Tech</p>
+            <p class="text-sm text-muted mt-1.5">Developer tools, machine learning, and full-stack technology.</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 mt-6">
-            <div class="bg-white rounded-xl border border-border p-3">
-              <p class="text-[10px] uppercase text-muted">Followers</p>
-              <strong class="text-sm">92K</strong>
-            </div>
-            <div class="bg-white rounded-xl border border-border p-3">
-              <p class="text-[10px] uppercase text-muted">Engagement</p>
-              <strong class="text-sm">5.4%</strong>
-            </div>
-          </div>
-
-          <p class="text-xs text-brand-700 font-semibold mt-5 uppercase tracking-wider">AI & Tech</p>
-          <p class="text-sm text-muted mt-2">Programming, automation and machine learning.</p>
-
-          <button class="openBrandModalBtn w-full mt-6 py-3 rounded-xl border border-border bg-white text-xs font-semibold hover:bg-brand-700 hover:text-white transition">
-            Request Creator
+          <button class="openBrandModalBtn w-full mt-7 py-3 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-crispWhite hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all duration-300 shadow-2xs backdrop-blur-md">
+            View Creator →
           </button>
         </div>
 
@@ -657,53 +609,63 @@
   <!-- WHY SHIVARCH SECTION                                      -->
   <!-- ========================================================= -->
   <section id="why-shivarch" class="py-24">
-    <div class="max-w-5xl mx-auto px-5 lg:px-10 text-center">
+    <div class="max-w-6xl mx-auto px-5 lg:px-10 text-center">
 
-      <span class="text-xs uppercase tracking-widest text-brand-700 font-semibold">
-        Why Shivarch
-      </span>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">
-        Built around better matches
+      <span class="section-label">Why shivarch.</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3 text-crispWhite">
+        Influence isn't about the biggest audience. It's about the right audience.
       </h2>
-      <p class="text-muted max-w-2xl mx-auto mt-4 text-sm leading-relaxed">
-        We believe influencer marketing works better when brands and creators are matched based on relevance, not just follower count.
+      <p class="section-description max-w-2xl mx-auto mt-4 text-sm leading-relaxed">
+        We believe effective creator marketing starts with relevance. The right creator already has the trust, context, and attention of the people your brand wants to reach.
       </p>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-12">
-        <div class="bg-white border border-border rounded-2xl p-6 text-left">
-          <i data-lucide="target" class="w-5 h-5 text-brand-700"></i>
-          <h3 class="font-semibold mt-5">Relevance First</h3>
-          <p class="text-xs text-muted mt-2">Focus on niche and audience fit.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12 text-left">
+        <div class="glass-card border border-white/10 rounded-3xl p-8 shadow-2xs hover:shadow-soft transition-all duration-300 group hover:-translate-y-1" data-aos="fade-up">
+          <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition duration-300">
+            <i data-lucide="target" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-crispWhite text-lg mt-5">Relevance Over Reach</h3>
+          <p class="text-xs text-muted mt-2 leading-relaxed">Match campaigns with creators based on audience and niche fit—not follower count alone.</p>
         </div>
 
-        <div class="bg-white border border-border rounded-2xl p-6 text-left">
-          <i data-lucide="zap" class="w-5 h-5 text-brand-700"></i>
-          <h3 class="font-semibold mt-5">Less Friction</h3>
-          <p class="text-xs text-muted mt-2">Simplify discovery and collaboration.</p>
+        <div class="glass-card border border-white/10 rounded-3xl p-8 shadow-2xs hover:shadow-soft transition-all duration-300 group hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition duration-300">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-crispWhite text-lg mt-5">Better Discovery</h3>
+          <p class="text-xs text-muted mt-2 leading-relaxed">Replace hours of manual creator research with a focused discovery experience.</p>
         </div>
 
-        <div class="bg-white border border-border rounded-2xl p-6 text-left">
-          <i data-lucide="users" class="w-5 h-5 text-brand-700"></i>
-          <h3 class="font-semibold mt-5">Human Connection</h3>
-          <p class="text-xs text-muted mt-2">Build meaningful partnerships.</p>
+        <div class="glass-card border border-white/10 rounded-3xl p-8 shadow-2xs hover:shadow-soft transition-all duration-300 group hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition duration-300">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-crispWhite text-lg mt-5">Authentic Partnerships</h3>
+          <p class="text-xs text-muted mt-2 leading-relaxed">Connect brands with creators whose content naturally complements what they represent.</p>
         </div>
 
-        <div class="bg-white border border-border rounded-2xl p-6 text-left">
-          <i data-lucide="shield-check" class="w-5 h-5 text-brand-700"></i>
-          <h3 class="font-semibold mt-5">Better Coordination</h3>
-          <p class="text-xs text-muted mt-2">Keep collaborations organized.</p>
+        <div class="glass-card border border-white/10 rounded-3xl p-8 shadow-2xs hover:shadow-soft transition-all duration-300 group hover:-translate-y-1" data-aos="fade-up" data-aos-delay="300">
+          <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition duration-300">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-crispWhite text-lg mt-5">Organized Execution</h3>
+          <p class="text-xs text-muted mt-2 leading-relaxed">Keep the collaboration journey structured from brief to deliverables.</p>
         </div>
 
-        <div class="bg-white border border-border rounded-2xl p-6 text-left">
-          <i data-lucide="layers" class="w-5 h-5 text-brand-700"></i>
-          <h3 class="font-semibold mt-5">Multiple Niches</h3>
-          <p class="text-xs text-muted mt-2">Discover talent across categories.</p>
+        <div class="glass-card border border-white/10 rounded-3xl p-8 shadow-2xs hover:shadow-soft transition-all duration-300 group hover:-translate-y-1" data-aos="fade-up" data-aos-delay="400">
+          <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition duration-300">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-crispWhite text-lg mt-5">Multi-Niche Talent</h3>
+          <p class="text-xs text-muted mt-2 leading-relaxed">Access creators across skincare, beauty, technology, education, lifestyle, motivation, and more.</p>
         </div>
 
-        <div class="bg-white border border-border rounded-2xl p-6 text-left">
-          <i data-lucide="arrow-up-right" class="w-5 h-5 text-brand-700"></i>
-          <h3 class="font-semibold mt-5">Growth Focused</h3>
-          <p class="text-xs text-muted mt-2">Designed for long-term partnerships.</p>
+        <div class="glass-card border border-white/10 rounded-3xl p-8 shadow-2xs hover:shadow-soft transition-all duration-300 group hover:-translate-y-1" data-aos="fade-up" data-aos-delay="500">
+          <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition duration-300">
+            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-crispWhite text-lg mt-5">Built for Long-Term Partnerships</h3>
+          <p class="text-xs text-muted mt-2 leading-relaxed">Go beyond one-off campaigns and build creator relationships that compound over time.</p>
         </div>
       </div>
 
@@ -711,29 +673,65 @@
   </section>
 
   <!-- ========================================================= -->
+  <!-- BUILT FOR BOTH SIDES SECTION                              -->
+  <!-- ========================================================= -->
+  <section class="py-16 border-y border-white/10 backdrop-blur-xl bg-white/[0.02]">
+    <div class="max-w-6xl mx-auto px-5 lg:px-10">
+      <div class="text-center max-w-xl mx-auto mb-12" data-aos="fade-up">
+        <h2 class="font-display text-3xl font-bold text-crispWhite">Built for Both Sides</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="glass-card border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-brand-500/50 transition duration-300 group hover:-translate-y-1" data-aos="fade-right">
+          <div>
+            <h3 class="font-display text-xl font-bold text-crispWhite">For Brands</h3>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Find relevant creators faster, launch campaigns with confidence, and build partnerships that make sense for your audience.
+            </p>
+          </div>
+          <button class="openBrandModalBtn mt-8 self-start px-6 py-3 rounded-full bg-brand-500 text-white text-xs font-semibold hover:bg-brand-600 transition shadow-sm group-hover:shadow-glow">
+            Find Creators →
+          </button>
+        </div>
+
+        <div class="glass-card border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-brand-500/50 transition duration-300 group hover:-translate-y-1" data-aos="fade-left">
+          <div>
+            <h3 class="font-display text-xl font-bold text-crispWhite">For Creators</h3>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Get discovered by brands looking for your niche, audience, and creative voice.
+            </p>
+          </div>
+          <button class="openCreatorModalBtn mt-8 self-start px-6 py-3 rounded-full border border-white/20 text-crispWhite text-xs font-semibold hover:bg-brand-500 hover:text-crispWhite transition">
+            Join the Network →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
   <!-- FINAL CALL TO ACTION                                      -->
   <!-- ========================================================= -->
-  <section class="px-5 lg:px-10 pb-24">
-    <div data-aos="zoom-in" class="max-w-6xl mx-auto rounded-[2rem] bg-ink text-white p-10 sm:p-16 text-center relative overflow-hidden">
-      <div class="absolute w-80 h-80 bg-brand-700/30 blur-3xl rounded-full -top-40 -right-20"></div>
+  <section class="px-5 lg:px-10 py-24">
+    <div data-aos="zoom-in" class="max-w-6xl mx-auto rounded-[2.5rem] glass-card text-crispWhite p-10 sm:p-16 text-center relative overflow-hidden shadow-card border border-white/10">
+      <div class="absolute w-96 h-96 bg-brand-500/30 blur-3xl rounded-full -top-48 -right-20 pointer-events-none animate-pulse"></div>
 
-      <div class="relative">
-        <span class="text-xs uppercase tracking-widest text-brand-400 font-semibold">
-          Start with Shivarch
-        </span>
-        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-4">
-          Let's find the right match.
+      <div class="relative z-10">
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2 text-crispWhite">
+          The right creator can change a campaign.
         </h2>
-        <p class="text-white/60 max-w-xl mx-auto mt-5 text-sm sm:text-base">
-          Whether you're a brand looking for creators or a creator looking for opportunities, start the conversation with us.
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-tangerine mt-2">
+          The right partnership can build a brand.
+        </h2>
+        <p class="text-muted max-w-xl mx-auto mt-5 text-sm sm:text-base leading-relaxed">
+          Let's find the match.
         </p>
 
-        <div class="flex flex-col sm:flex-row justify-center gap-3 mt-9">
-          <button class="openBrandModalBtn bg-white text-ink px-7 py-4 rounded-full text-sm font-semibold hover:bg-brand-50 transition">
-            Join as Brand
+        <div class="flex flex-col sm:flex-row justify-center gap-4 mt-9">
+          <button class="openBrandModalBtn bg-crispWhite text-gunmetal px-7 py-4 rounded-full text-sm font-semibold hover:bg-brand-50 transition-all duration-300 hover:scale-105 shadow-md">
+            Join as a Brand
           </button>
-          <button class="openCreatorModalBtn border border-white/20 text-white px-7 py-4 rounded-full text-sm font-semibold hover:bg-white/10 transition">
-            Join as Creator
+          <button class="openCreatorModalBtn border border-white/20 text-crispWhite px-7 py-4 rounded-full text-sm font-semibold hover:bg-white/10 transition-all duration-300 hover:scale-105 backdrop-blur-md">
+            Join as a Creator
           </button>
         </div>
       </div>
@@ -743,124 +741,117 @@
   <!-- ========================================================= -->
   <!-- MAIN INTERACTION MODAL                                    -->
   <!-- ========================================================= -->
-  <div id="campaignModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm p-4 items-center justify-center">
-    <div id="modalBox" class="modal-enter bg-white w-full max-w-lg rounded-3xl shadow-card overflow-hidden max-h-[90vh] overflow-y-auto">
+  <div id="campaignModal" class="hidden fixed inset-0 z-[100] bg-black/70 backdrop-blur-md p-4 items-center justify-center transition-opacity duration-300">
+    <div id="modalBox" class="modal-enter bg-[#282D33] text-crispWhite border border-white/15 w-full max-w-lg rounded-3xl shadow-card overflow-hidden max-h-[90vh] overflow-y-auto">
       <div class="relative p-7 sm:p-9">
 
         <!-- Close Button -->
-        <button id="closeModalBtn" aria-label="Close dialog" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-background flex items-center justify-center text-muted hover:text-ink transition">
+        <button id="closeModalBtn" aria-label="Close dialog" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-muted hover:text-crispWhite hover:rotate-90 transition duration-300 border border-white/10">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
 
         <!-- Brand Intake Form -->
         <div id="brandFormContainer">
-          <span class="text-xs uppercase tracking-widest text-brand-700 font-semibold">
-            Brand Partnership
-          </span>
-          <h2 class="font-display text-2xl font-bold mt-2">
-            Tell us about your brand
+          <span class="text-xs uppercase tracking-widest text-brand-400 font-semibold">Brand Partnership</span>
+          <h2 class="font-display text-2xl font-bold mt-2 text-crispWhite">
+            Join as a Brand
           </h2>
-          <p class="text-xs text-muted mt-2">
-            Share your requirements and we'll guide you through the next steps.
+          <p class="text-xs text-muted mt-1.5">
+            Provide your campaign parameters and our curation team will respond promptly.
           </p>
 
-          <form id="brandForm" class="space-y-4 mt-7">
+          <form id="brandForm" class="space-y-4 mt-6">
             <input name="brandName" required placeholder="Brand Name" class="form-input">
-            <input name="contactName" required placeholder="Your Name" class="form-input">
-            <input name="email" type="email" required placeholder="Work Email" class="form-input">
-            <input name="whatsapp" placeholder="WhatsApp Number" class="form-input">
+            <input name="contactName" required placeholder="Your Full Name" class="form-input">
+            <input name="email" type="email" required placeholder="Work Email Address" class="form-input">
+            <input name="whatsapp" placeholder="WhatsApp Number (Optional)" class="form-input">
 
             <select name="niche" class="form-input">
-              <option value="Skincare">Skincare</option>
-              <option value="AI & Tech">AI & Tech</option>
-              <option value="Study & Education">Study & Education</option>
-              <option value="Motivation">Motivation</option>
-              <option value="Lifestyle & Fitness">Lifestyle & Fitness</option>
-              <option value="Other">Other</option>
+              <option value="Skincare" class="bg-gunmetal">Skincare</option>
+              <option value="AI & Tech" class="bg-gunmetal">AI & Tech</option>
+              <option value="Education" class="bg-gunmetal">Education</option>
+              <option value="Motivation" class="bg-gunmetal">Motivation</option>
+              <option value="Lifestyle" class="bg-gunmetal">Lifestyle</option>
+              <option value="Other" class="bg-gunmetal">Other</option>
             </select>
 
-            <textarea name="requirements" rows="4" placeholder="Tell us about your campaign, requirements, budget, etc." class="form-input"></textarea>
+            <textarea name="requirements" rows="4" placeholder="Detail your campaign goals, target metrics, and budget range..." class="form-input resize-none"></textarea>
 
-            <button type="submit" class="w-full bg-brand-700 hover:bg-brand-800 text-white py-3.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition">
-              Continue
-              <i data-lucide="arrow-right" class="w-4 h-4 inline ml-1"></i>
+            <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white py-3.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all duration-300 shadow-md shadow-brand-500/20 hover:shadow-glow flex items-center justify-center gap-2 transform active:scale-98">
+              <span>Continue to Draft</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
           </form>
         </div>
 
         <!-- Creator Intake Form -->
         <div id="creatorFormContainer" class="hidden">
-          <span class="text-xs uppercase tracking-widest text-brand-700 font-semibold">
-            Creator Partnership
-          </span>
-          <h2 class="font-display text-2xl font-bold mt-2">
-            Join the creator network
+          <span class="text-xs uppercase tracking-widest text-brand-400 font-semibold">Creator Partnership</span>
+          <h2 class="font-display text-2xl font-bold mt-2 text-crispWhite">
+            Join as a Creator
           </h2>
-          <p class="text-xs text-muted mt-2">
-            Tell us about yourself and the type of brands you want to work with.
+          <p class="text-xs text-muted mt-1.5">
+            Share your channels to connect with premier brand partnerships.
           </p>
 
-          <form id="creatorForm" class="space-y-4 mt-7">
+          <form id="creatorForm" class="space-y-4 mt-6">
             <input name="name" required placeholder="Full Name" class="form-input">
-            <input name="social" required placeholder="Instagram / YouTube URL" class="form-input">
+            <input name="social" required placeholder="Instagram / YouTube Profile URL" class="form-input">
             <input name="email" type="email" required placeholder="Email Address" class="form-input">
-            <input name="whatsapp" placeholder="WhatsApp Number" class="form-input">
+            <input name="whatsapp" placeholder="WhatsApp Number (Optional)" class="form-input">
 
             <select name="niche" class="form-input">
-              <option value="Skincare">Skincare</option>
-              <option value="AI & Tech">AI & Tech</option>
-              <option value="Study & Education">Study & Education</option>
-              <option value="Motivation">Motivation</option>
-              <option value="Lifestyle & Fitness">Lifestyle & Fitness</option>
-              <option value="Other">Other</option>
+              <option value="Skincare" class="bg-gunmetal">Skincare</option>
+              <option value="AI & Tech" class="bg-gunmetal">AI & Tech</option>
+              <option value="Education" class="bg-gunmetal">Education</option>
+              <option value="Motivation" class="bg-gunmetal">Motivation</option>
+              <option value="Lifestyle" class="bg-gunmetal">Lifestyle</option>
+              <option value="Other" class="bg-gunmetal">Other</option>
             </select>
 
             <select name="followers" class="form-input">
-              <option value="10K – 25K">10K – 25K</option>
-              <option value="25K – 50K">25K – 50K</option>
-              <option value="50K – 100K">50K – 100K</option>
-              <option value="100K+">100K+</option>
+              <option value="25K – 50K" class="bg-gunmetal">25K – 50K Followers</option>
+              <option value="50K – 100K" class="bg-gunmetal">50K – 100K Followers</option>
+              <option value="100K+" class="bg-gunmetal">100K+ Followers</option>
             </select>
 
-            <button type="submit" class="w-full bg-brand-700 hover:bg-brand-800 text-white py-3.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition">
-              Continue
-              <i data-lucide="arrow-right" class="w-4 h-4 inline ml-1"></i>
+            <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white py-3.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all duration-300 shadow-md shadow-brand-500/20 hover:shadow-glow flex items-center justify-center gap-2 transform active:scale-98">
+              <span>Continue to Draft</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
           </form>
         </div>
 
         <!-- Draft Ready / Email Actions Screen -->
-        <div id="constructionContainer" class="hidden text-center py-7">
-          <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center">
+        <div id="constructionContainer" class="hidden text-center py-6">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-white/10 text-brand-400 flex items-center justify-center shadow-inner animate-bounce border border-white/10">
             <i data-lucide="mail-check" class="w-8 h-8"></i>
           </div>
 
-          <span class="inline-block mt-6 text-xs uppercase tracking-widest text-brand-700 font-semibold">
-            Shivarch Connect
-          </span>
+          <span class="inline-block mt-6 text-xs uppercase tracking-widest text-brand-400 font-semibold">shivarch. Secure Handshake</span>
 
-          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-2">
-            Your draft is ready!
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-2 text-crispWhite">
+            Your draft is compiled!
           </h2>
 
-          <p id="constructionText" class="text-xs sm:text-sm text-muted leading-relaxed mt-3 max-w-md mx-auto">
-            We have automatically copied your information to your keypad/clipboard. Choose how you want to send your message:
+          <p class="text-xs sm:text-sm text-muted leading-relaxed mt-2.5 max-w-md mx-auto">
+            Your details have been securely copied to your clipboard. Choose your preferred transmission method below:
           </p>
 
-          <button id="emailButton" class="w-full mt-6 bg-brand-700 hover:bg-brand-800 text-white py-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition hover:-translate-y-0.5 shadow-md shadow-brand-700/20">
+          <button id="emailButton" class="w-full mt-6 bg-brand-500 hover:bg-brand-600 text-white py-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition hover:-translate-y-0.5 shadow-md shadow-brand-500/20">
             <i data-lucide="mail" class="w-5 h-5"></i>
-            <span id="emailBtnText">Open Email Client</span>
+            <span>Open Email Client & Guide</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </button>
 
-          <a href="https://instagram.com/sharayu.core" target="_blank" rel="noopener noreferrer" class="w-full mt-3 bg-white border border-border hover:border-brand-300 text-ink py-3.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition hover:-translate-y-0.5">
-            <i data-lucide="instagram" class="w-5 h-5 text-brand-700"></i>
-            Connect on Instagram
+          <a href="https://instagram.com/shivarch.ig" target="_blank" rel="noopener noreferrer" class="w-full mt-3 bg-white/5 border border-white/10 hover:border-brand-400 text-crispWhite py-3.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition shadow-2xs backdrop-blur-md">
+            <i data-lucide="instagram" class="w-5 h-5 text-brand-400"></i>
+            Connect via Instagram (@shivarch.ig)
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>
 
-          <button id="backToFormBtn" class="mt-6 text-xs text-muted hover:text-brand-700 transition block mx-auto">
-            ← Go back and edit details
+          <button id="backToFormBtn" class="mt-6 text-xs text-muted hover:text-brand-400 transition font-medium block mx-auto">
+            ← Go back and modify details
           </button>
         </div>
 
@@ -871,62 +862,62 @@
   <!-- ========================================================= -->
   <!-- EMAIL INSTRUCTIONS MODAL                                  -->
   <!-- ========================================================= -->
-  <div id="emailGuideModal" class="hidden fixed inset-0 z-[120] bg-black/60 backdrop-blur-sm p-4 items-center justify-center">
-    <div class="modal-enter bg-white w-full max-w-lg rounded-3xl shadow-card overflow-hidden max-h-[90vh] overflow-y-auto relative p-7 sm:p-9 text-left">
+  <div id="emailGuideModal" class="hidden fixed inset-0 z-[120] bg-black/70 backdrop-blur-md p-4 items-center justify-center">
+    <div class="modal-enter bg-[#282D33] text-crispWhite border border-white/15 w-full max-w-lg rounded-3xl shadow-card overflow-hidden max-h-[90vh] overflow-y-auto relative p-7 sm:p-9 text-left">
 
-      <button id="closeGuideModalBtn" aria-label="Close guide" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-background flex items-center justify-center text-muted hover:text-ink transition">
+      <button id="closeGuideModalBtn" aria-label="Close guide" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-muted hover:text-crispWhite hover:rotate-90 transition duration-300 border border-white/10">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
 
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center">
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-white/10 text-brand-400 flex items-center justify-center shrink-0 border border-white/10">
           <i data-lucide="send" class="w-5 h-5"></i>
         </div>
         <div>
-          <h3 class="font-display font-bold text-xl">How to Send Your Email</h3>
-          <p class="text-xs text-muted">Complete procedure & quick actions</p>
+          <h3 class="font-display font-bold text-xl text-crispWhite">Transmission Protocol</h3>
+          <p class="text-xs text-muted">Direct dispatch instructions</p>
         </div>
       </div>
 
       <!-- Email Destination Info -->
-      <div class="mt-6 p-4 rounded-2xl bg-brand-50 border border-brand-200 flex items-center justify-between">
+      <div class="mt-6 p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between backdrop-blur-md">
         <div>
-          <p class="text-[11px] uppercase tracking-wider text-brand-700 font-semibold">Send To (Our Official Email):</p>
-          <p class="font-semibold text-ink text-sm sm:text-base mt-0.5 select-all">morearvik@gmail.com</p>
+          <p class="text-[10px] uppercase tracking-wider text-brand-400 font-bold">Official Destination Email:</p>
+          <p class="font-semibold text-crispWhite text-sm sm:text-base mt-0.5 select-all font-mono">collaborations.shivarch@gmail.com</p>
         </div>
-        <button id="copyEmailOnlyBtn" class="px-3 py-1.5 rounded-lg bg-white border border-brand-200 text-xs font-semibold text-brand-700 hover:bg-brand-700 hover:text-white transition">
+        <button id="copyEmailOnlyBtn" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-brand-400 hover:bg-brand-500 hover:text-white transition shadow-2xs">
           Copy Email
         </button>
       </div>
 
       <!-- Instruction Steps -->
-      <div class="mt-6 space-y-4 text-xs sm:text-sm text-muted leading-relaxed">
-        <div class="flex gap-3">
-          <div class="w-6 h-6 rounded-full bg-brand-700 text-white flex items-center justify-center text-xs font-bold shrink-0">1</div>
-          <p><strong class="text-ink">Info Already Copied:</strong> All the details you filled are already copied to your keyboard clipboard.</p>
+      <div class="mt-6 space-y-3.5 text-xs sm:text-sm text-muted leading-relaxed">
+        <div class="flex gap-3 items-start">
+          <div class="w-5 h-5 rounded-full bg-brand-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">1</div>
+          <p><strong class="text-crispWhite">Data Cached:</strong> Your submission data has been copied directly to your clipboard.</p>
         </div>
 
-        <div class="flex gap-3">
-          <div class="w-6 h-6 rounded-full bg-brand-700 text-white flex items-center justify-center text-xs font-bold shrink-0">2</div>
-          <p><strong class="text-ink">Open Composer:</strong> Click any of the direct buttons below (Gmail Web or Default App).</p>
+        <div class="flex gap-3 items-start">
+          <div class="w-5 h-5 rounded-full bg-brand-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">2</div>
+          <p><strong class="text-crispWhite">Launch Composer:</strong> Choose Gmail Web or your desktop/mobile email client below.</p>
         </div>
 
-        <div class="flex gap-3">
-          <div class="w-6 h-6 rounded-full bg-brand-700 text-white flex items-center justify-center text-xs font-bold shrink-0">3</div>
-          <p><strong class="text-ink">Paste & Send:</strong> If the body is empty, right-click or long-press and tap <span class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-ink">Paste</span>, then hit Send!</p>
+        <div class="flex gap-3 items-start">
+          <div class="w-5 h-5 rounded-full bg-brand-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">3</div>
+          <p><strong class="text-crispWhite">Paste & Dispatch:</strong> If the message body is blank, paste (<kbd class="bg-white/10 px-1.5 py-0.5 rounded font-mono text-xs border border-white/15">Ctrl+V</kbd>) and send.</p>
         </div>
       </div>
 
       <!-- Action Buttons -->
       <div class="mt-8 space-y-2.5">
-        <a id="guideGmailBtn" href="#" target="_blank" class="w-full bg-brand-700 hover:bg-brand-800 text-white py-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition">
-          <i data-lucide="mail" class="w-4 h-4"></i> Open in Gmail (Web)
+        <a id="guideGmailBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-brand-500 hover:bg-brand-600 text-white py-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition">
+          <i data-lucide="mail" class="w-4 h-4"></i> Open Gmail (Web Composer)
         </a>
-        <a id="guideMailtoBtn" href="#" class="w-full bg-background border border-border hover:border-brand-300 text-ink py-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition">
-          <i data-lucide="smartphone" class="w-4 h-4"></i> Open Default Email App (Mailto)
+        <a id="guideMailtoBtn" href="#" class="w-full bg-white/5 border border-white/15 hover:border-brand-400 text-crispWhite py-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition backdrop-blur-md">
+          <i data-lucide="smartphone" class="w-4 h-4"></i> Open Default Email Application
         </a>
-        <button id="copyWholeDraftBtn" class="w-full bg-white border border-border text-muted hover:text-ink py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="copy" class="w-4 h-4"></i> Re-copy Draft Info to Clipboard
+        <button id="copyWholeDraftBtn" class="w-full bg-white/5 border border-white/15 text-muted hover:text-crispWhite py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition shadow-2xs backdrop-blur-md">
+          <i data-lucide="copy" class="w-4 h-4"></i> Re-copy Draft Data to Clipboard
         </button>
       </div>
 
@@ -936,31 +927,34 @@
   <!-- ========================================================= -->
   <!-- FOOTER                                                    -->
   <!-- ========================================================= -->
-  <footer class="bg-white border-t border-border py-12">
+  <footer class="border-t border-white/10 py-12 backdrop-blur-xl bg-white/[0.02]">
     <div class="max-w-7xl mx-auto px-5 lg:px-10">
-      <div class="flex flex-col md:flex-row justify-between gap-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
         <div>
-          <a href="#" class="font-display text-xl font-bold">
-            SHIVARCH<span class="text-brand-700">.</span>
+          <a href="#" class="font-display text-xl font-bold tracking-tight text-crispWhite">
+            shivarch<span class="text-brand-500">.</span>
           </a>
-          <p class="text-xs text-muted mt-2">
+          <p class="text-xs text-muted mt-1">
             Where brands meet the right creators.
           </p>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-5 text-xs text-muted">
-          <a href="#how-it-works" class="hover:text-brand-700">How It Works</a>
-          <a href="#brands" class="hover:text-brand-700">Brands</a>
-          <a href="#network" class="hover:text-brand-700">Creators</a>
-          <a href="https://instagram.com/sharayu.core" target="_blank" rel="noopener noreferrer" class="hover:text-brand-700 flex items-center gap-1.5">
-            <i data-lucide="instagram" class="w-4 h-4"></i>
-            Instagram
+        <div class="flex flex-wrap items-center gap-6 text-xs text-muted font-medium">
+          <a href="#how-it-works" class="hover:text-brand-500 transition">How It Works</a>
+          <a href="#brands" class="hover:text-brand-500 transition">Brands</a>
+          <a href="#network" class="hover:text-brand-500 transition">Creators</a>
+          <a href="#network" class="hover:text-brand-500 transition">Creator Network</a>
+          <a href="#why-shivarch" class="hover:text-brand-500 transition">Why shivarch.</a>
+          <a href="https://instagram.com/shivarch.ig" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500 flex items-center gap-1.5 transition">
+            <i data-lucide="instagram" class="w-4 h-4 text-brand-500"></i>
+            @shivarch.ig
           </a>
         </div>
       </div>
 
-      <div class="border-t border-border mt-8 pt-6 text-center text-[11px] text-muted">
-        © 2026 Shivarch. All rights reserved.
+      <div class="border-t border-white/10 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-muted">
+        <p>© 2026 shivarch. All rights reserved.</p>
+        <p class="mt-2 sm:mt-0">Creator partnerships, made smarter.</p>
       </div>
     </div>
   </footer>

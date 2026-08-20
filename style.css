@@ -1,40 +1,41 @@
 /* =========================================================
-   SHIVARCH — GLOBAL DESIGN SYSTEM
-   Premium Creator × Brand Marketplace
+   SHIVARCH — GLOBAL DESIGN SYSTEM (GUNMETAL GLASS THEME)
    ========================================================= */
 
 :root {
-  --primary: #5B4BFF;
-  --primary-dark: #4035C9;
-  --primary-light: #F5F3FF;
+  --american-red: #BD212C;
+  --gunmetal: #282D33;
+  --dark-tangerine: #FBA917;
+  --crisp-white: #FBFFFE;
+  --dim-gray: #6E676F;
 
-  --navy: #111827;
-  --navy-soft: #1E293B;
+  --primary: var(--american-red);
+  --primary-dark: #A31B24;
+  --primary-light: rgba(189, 33, 44, 0.15);
 
-  --bg: #F8F9FC;
-  --surface: #FFFFFF;
-  --surface-soft: #F1F5F9;
+  --bg: #282D33;
+  --surface: rgba(40, 45, 51, 0.7);
 
-  --text: #111827;
-  --text-muted: #667085;
-  --text-light: #98A2B3;
+  --text: var(--crisp-white);
+  --text-muted: #D1D5DB;
+  --text-light: #9CA3AF;
 
-  --border: #E5E7EB;
-  --border-dark: #CBD5E1;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-dark: rgba(255, 255, 255, 0.2);
 
-  --success: #16A34A;
-  --danger: #DC2626;
+  --success: #22C55E;
+  --danger: #EF4444;
 
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-xl: 32px;
 
-  --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.05);
-  --shadow-md: 0 10px 40px rgba(17, 24, 39, 0.06);
-  --shadow-lg: 0 20px 50px rgba(17, 24, 39, 0.08);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.6);
 
-  --transition: 0.25s ease;
+  --transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* =========================================================
@@ -52,24 +53,19 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--gunmetal);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(189, 33, 44, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(251, 169, 23, 0.08) 0%, transparent 40%),
+    linear-gradient(135deg, #282D33 0%, #1c2025 100%);
+  background-attachment: fixed;
   color: var(--text);
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.6;
   overflow-x: hidden;
 }
 
-button,
-input,
-textarea,
-select {
+button, input, textarea, select {
   font: inherit;
 }
 
@@ -83,15 +79,6 @@ a {
 }
 
 /* =========================================================
-   SELECTION
-   ========================================================= */
-
-::selection {
-  background: var(--primary);
-  color: white;
-}
-
-/* =========================================================
    CUSTOM SCROLLBAR
    ========================================================= */
 
@@ -100,140 +87,123 @@ a {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: #1c2025;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #4B5563;
   border-radius: 20px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #6B7280;
 }
 
 /* =========================================================
-   NAVBAR & HEADER
+   GLASS CARD EFFECT
    ========================================================= */
 
-nav {
-  background: rgba(255, 255, 255, 0.90) !important;
-  border-color: var(--border) !important;
-}
-
-nav a {
-  transition: var(--transition);
-}
-
-nav a:hover {
-  color: var(--primary);
-}
-
-.brand-logo {
-  color: var(--navy);
-  letter-spacing: 0.08em;
-}
-
-.brand-logo span {
-  color: var(--primary);
-}
-
-.announcement-bar {
-  background: var(--navy);
-  color: white;
+.glass-card {
+  background: rgba(40, 45, 51, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
 /* =========================================================
-   BUTTON SYSTEM
-   ========================================================= */
-
-.btn-primary {
-  background: var(--primary);
-  color: white;
-  border: 1px solid var(--primary);
-  border-radius: 999px;
-  padding: 13px 24px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  transition:
-    transform var(--transition),
-    background var(--transition),
-    box-shadow var(--transition);
-}
-
-.btn-primary:hover {
-  background: var(--primary-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(91, 75, 255, 0.25);
-}
-
-.btn-primary:active {
-  transform: scale(0.97);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--primary);
-  border: 1px solid var(--primary);
-  border-radius: 999px;
-  padding: 13px 24px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  transition: var(--transition);
-}
-
-.btn-outline:hover {
-  background: var(--primary);
-  color: white;
-  transform: translateY(-2px);
-}
-
-/* =========================================================
-   HERO SECTION
+   HERO & GLOW EFFECTS
    ========================================================= */
 
 .hero-section {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 50% 0%,
-      rgba(91, 75, 255, 0.10),
-      transparent 45%
-    ),
-    var(--bg);
-}
-
-.hero-section::before {
-  content: "";
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  top: -250px;
-  right: -150px;
-  background: rgba(91, 75, 255, 0.08);
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
+  background: radial-gradient(circle at 50% 0%, rgba(189, 33, 44, 0.15), transparent 65%);
 }
 
 /* =========================================================
-   TYPOGRAPHY & SECTION LABELS
+   CUSTOM ANIMATION KEYFRAMES
    ========================================================= */
 
-h1,
-h2,
-h3,
-h4 {
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+@keyframes floatDelayed {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(20px) scale(0.95);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatDelayed 10s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  background-size: 200% auto;
+  animation: gradientShift 6s ease infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 3s infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 12s linear infinite;
+}
+
+/* =========================================================
+   TYPOGRAPHY & LABELS
+   ========================================================= */
+
+h1, h2, h3, h4 {
   color: var(--text);
 }
 
 .section-label {
-  color: var(--primary);
+  color: var(--dark-tangerine);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -248,119 +218,48 @@ h4 {
    CARDS & DIRECTORIES
    ========================================================= */
 
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  transition:
-    transform var(--transition),
-    box-shadow var(--transition),
-    border-color var(--transition);
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-  border-color: #CBD5E1;
-}
-
-.creator-card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  transition:
-    transform var(--transition),
-    box-shadow var(--transition),
-    border-color var(--transition);
+.card, .creator-card {
+  background: rgba(40, 45, 51, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
 .creator-card:hover {
   transform: translateY(-6px);
-  box-shadow: var(--shadow-md);
-  border-color: #CBD5E1;
-}
-
-/* =========================================================
-   FILTER BUTTONS
-   ========================================================= */
-
-.niche-btn {
-  transition: var(--transition);
-}
-
-.niche-btn.active {
-  background: var(--primary) !important;
-  color: white !important;
-  border-color: var(--primary) !important;
-  box-shadow: 0 5px 15px rgba(91, 75, 255, 0.18);
-}
-
-.niche-btn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(189, 33, 44, 0.6);
 }
 
 /* =========================================================
    FORM INPUTS
    ========================================================= */
 
-.form-input,
-input,
-textarea,
-select {
+.form-input {
   width: 100%;
-  background: #F8F9FC;
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
-  padding: 13px 15px;
+  padding: 13px 16px;
   font-size: 13px;
   color: var(--text);
   outline: none;
-  transition:
-    border-color var(--transition),
-    box-shadow var(--transition),
-    background var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
 }
 
-input::placeholder,
-textarea::placeholder {
+.form-input::placeholder {
   color: var(--text-light);
 }
 
-.form-input:focus,
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: #8B5CF6;
-  box-shadow: 0 0 0 3px rgba(91, 75, 255, 0.10);
-  background: white;
+.form-input:focus {
+  border-color: var(--american-red);
+  box-shadow: 0 0 0 4px rgba(189, 33, 44, 0.25);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 /* =========================================================
-   MODAL & OVERLAYS
-   ========================================================= */
-
-#campaignModal,
-#emailGuideModal {
-  background: rgba(0, 0, 0, 0.60) !important;
-}
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-
-footer {
-  background: white;
-  border-color: var(--border) !important;
-}
-
-footer a:hover {
-  color: var(--primary);
-}
-
-/* =========================================================
-   UTILITY & ANIMATIONS
+   UTILITIES & MODAL ANIMATION
    ========================================================= */
 
 .username-blur {
@@ -368,75 +267,26 @@ footer a:hover {
   user-select: none;
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+.modal-enter {
+  animation: modalEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.float {
-  animation: float 4s ease-in-out infinite;
-}
-
-/* =========================================================
-   RESPONSIVE BREAKPOINTS
-   ========================================================= */
-
-@media (max-width: 768px) {
-  h1 {
-    font-size: 2.5rem;
-    line-height: 1.15;
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
   }
-
-  .hero-section {
-    padding-top: 70px;
-    padding-bottom: 70px;
-  }
-
-  .creator-card {
-    border-radius: 22px;
-  }
-}
-
-@media (max-width: 480px) {
-  h1 {
-    font-size: 2.2rem;
-  }
-
-  h2 {
-    font-size: 1.8rem;
-  }
-
-  .btn-primary,
-  .btn-outline {
-    width: 100%;
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
 /* =========================================================
-   ACCESSIBILITY & REDUCED MOTION
+   ACCESSIBILITY
    ========================================================= */
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 3px solid rgba(91, 75, 255, 0.25);
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(189, 33, 44, 0.4);
   outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
 }
